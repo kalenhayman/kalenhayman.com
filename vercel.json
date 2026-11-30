@@ -161,16 +161,5 @@
       "destination": "/start-intake",
       "permanent": true
     }
-  ],
-  "headers": [
-    {
-      "source": "/martell",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    }
   ]
 }
