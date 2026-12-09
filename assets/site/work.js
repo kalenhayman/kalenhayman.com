@@ -63,7 +63,7 @@
     /* the home page hero: the demo reel, from its own title card (startAt 0) */
     { id: 'demo-reel', title: 'Demo Reel', types: ['Video'], w: 16, h: 9, startAt: 0,
       poster: B + 'PORTFOLIO/AVA-Demo-Reel-Cover.png',
-      video: '/assets/video/ava-demo-reel-60.mp4' },   /* faststart copy of DEMO REELS/AVA DEMO REEL 60s 11_22_2026 */
+      video: 'https://ogpmpr3qmyfpwkqr.public.blob.vercel-storage.com/DEMO%20REELS/AVA%20DEMO%20REEL%2012_2026_compressed.mp4' },   /* DEMO REELS/AVA DEMO REEL 12_2026 */
     { id: 'dupixent', title: 'Dupixent · It All Adds Up', types: ['Video'], w: 16, h: 9,
       poster: 'assets/img/dupixent-cover.jpg',
       video: B + 'PORTFOLIO/DUPIXENT%20-%20animatic%20.mp4' },
