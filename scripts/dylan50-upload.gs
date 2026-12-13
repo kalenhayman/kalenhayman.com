@@ -10,6 +10,8 @@
  * ever held in memory, a dropped connection resumes, and the ~50 MB Apps Script
  * request limit never applies to the whole video.
  *
+ * Each finished upload emails NOTIFY_EMAIL with the guest's name, contact and a link.
+ *
  * Requires: Services → + → Drive API (adds the Drive permission and enables the API).
  */
 
@@ -17,6 +19,7 @@ const FOLDER_ID = '1_r_3lKBUDorRlAvcwTLDMEIqO24Iaz5N';
 const MAX_BYTES = 100 * 1024 * 1024;   // hard ceiling per video (the page itself stops camera-roll picks at 45 MB)
 const PIECE = 256 * 1024;              // Drive needs every piece but the last to be a multiple of 256 KB
 const SESSION_TTL = 6 * 60 * 60;       // seconds an upload can stay resumable (CacheService max)
+const NOTIFY_EMAIL = 'info@kalenhayman.com';   // gets an email for every finished upload
 
 function doGet() {
   return json_({ ok: true, service: 'dylan50-upload', folder: DriveApp.getFolderById(FOLDER_ID).getName() });
@@ -46,6 +49,8 @@ function start_(req) {
   if (!/^video\/[a-z0-9.+-]+$/.test(mime)) throw fail_('rejected', 'Not a video');
 
   const name = cleanName_(req.name) || 'Guest';
+  const contact = cleanContact_(req.contact);
+  const source = req.source === 'file' ? 'camera roll' : 'recorded on the page';
   const ext = extFor_(mime, req.ext);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm.ss');
   const fileName = stamp + ' – ' + name + '.' + ext;
@@ -63,7 +68,7 @@ function start_(req) {
         name: fileName,
         parents: [FOLDER_ID],
         mimeType: mime,
-        description: "Dylan's 50th — from " + name + (req.source === 'file' ? ' (camera roll)' : ' (recorded on the page)')
+        description: "Dylan's 50th — from " + name + (contact ? ' · ' + contact : '') + ' (' + source + ')'
       }),
       muteHttpExceptions: true
     });
@@ -76,13 +81,16 @@ function start_(req) {
 
   // The session URL stays server-side; the page only ever holds this id.
   const id = Utilities.getUuid();
-  CacheService.getScriptCache().put('up_' + id, JSON.stringify({ url: url, size: size, mime: mime }), SESSION_TTL);
+  CacheService.getScriptCache().put('up_' + id, JSON.stringify({
+    url: url, size: size, mime: mime, name: name, contact: contact, source: source, fileName: fileName
+  }), SESSION_TTL);
   return { ok: true, id: id, fileName: fileName };
 }
 
 /* 2. Append one piece. */
 function chunk_(req) {
   const s = session_(req.id);
+  if (s.done) return { ok: true, done: true, received: s.size };
   const offset = Number(req.offset);
   const bytes = Utilities.base64Decode(String(req.data || ''));
   const len = bytes.length;
@@ -103,6 +111,7 @@ function chunk_(req) {
 /* 3. Ask Drive how much it has (used to resume after a dropped connection). */
 function status_(req) {
   const s = session_(req.id);
+  if (s.done) return { ok: true, done: true, received: s.size };
   const res = UrlFetchApp.fetch(s.url, {
     method: 'put',
     headers: { 'Content-Range': 'bytes */' + s.size },
@@ -116,7 +125,14 @@ function status_(req) {
 function result_(res, id, s) {
   const code = res.getResponseCode();
   if (code === 200 || code === 201) {
-    CacheService.getScriptCache().remove('up_' + id);
+    // Keep the session marked done (not deleted): if this reply is lost, the page's
+    // follow-up status check gets "done" instead of starting a duplicate upload.
+    let fileId = '';
+    try { fileId = JSON.parse(res.getContentText()).id || ''; } catch (e) {}
+    s.done = true;
+    s.fileId = fileId;
+    CacheService.getScriptCache().put('up_' + id, JSON.stringify(s), SESSION_TTL);
+    notify_(s);
     return { ok: true, done: true, received: s.size };
   }
   if (code === 308) {
@@ -132,6 +148,34 @@ function result_(res, id, s) {
   throw fail_('server', 'Drive responded ' + code);   // not fatal: the page resyncs and retries
 }
 
+/* Email for each finished upload. A failure here never fails the guest's upload. */
+function notify_(s) {
+  try {
+    const link = s.fileId ? 'https://drive.google.com/file/d/' + s.fileId + '/view' : 'https://drive.google.com/drive/folders/' + FOLDER_ID;
+    const mb = (s.size / 1048576).toFixed(1) + ' MB';
+    const lines = [
+      'A new birthday video just came in for Dylan\'s 50th.',
+      '',
+      'From:    ' + s.name,
+      'Contact: ' + (s.contact || '(not given)'),
+      'File:    ' + s.fileName + ' (' + mb + ', ' + s.source + ')',
+      '',
+      'Watch: ' + link,
+      'Folder: https://drive.google.com/drive/folders/' + FOLDER_ID
+    ];
+    const mail = {
+      to: NOTIFY_EMAIL,
+      subject: "New video for Dylan's 50th — from " + s.name,
+      body: lines.join('\n'),
+      name: "Dylan's 50th uploads"
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contact || '')) mail.replyTo = s.contact;  // reply goes straight to the guest
+    MailApp.sendEmail(mail);
+  } catch (err) {
+    console.error('notify failed', err);
+  }
+}
+
 /* ---------- helpers ---------- */
 function session_(id) {
   const raw = id && CacheService.getScriptCache().get('up_' + String(id).replace(/[^a-f0-9-]/gi, ''));
@@ -145,6 +189,10 @@ function cleanName_(n) {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 60);
+}
+
+function cleanContact_(c) {
+  return String(c || '').replace(/[\u0000-\u001f\u007f<>]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
 }
 
 function extFor_(mime, ext) {
@@ -173,10 +221,11 @@ function json_(obj) {
 
 /**
  * Run this once from the editor (select "authorize" → Run) to grant permissions
- * and check the folder is reachable. The log should show the folder name.
+ * (Drive, sending email, outside requests) and check the folder is reachable.
  */
 function authorize() {
   console.log('Folder: ' + DriveApp.getFolderById(FOLDER_ID).getName());
+  console.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
   const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true
   });

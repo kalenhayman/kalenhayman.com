@@ -70,6 +70,7 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
   padding: 12px 0 10px; font: inherit; font-size: 20px; background: transparent; color: var(--ink);
   -webkit-appearance: none; appearance: none;
 }
+.field-next { margin-top: 26px; }
 .field input::placeholder { color: #B2B2AF; }
 .field input:focus { outline: none; border-bottom-width: 3px; padding-bottom: 8.5px; }
 
@@ -203,6 +204,11 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
       <label for="name">Your name — so Dylan knows who it's from</label>
       <input id="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="60"
              placeholder="Optional">
+    </div>
+    <div class="field field-next">
+      <label for="contact">Email or phone — in case we need to reach you</label>
+      <input id="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false"
+             enterkeyhint="done" maxlength="100" placeholder="Optional">
     </div>
 
     <div class="spacer"></div>
@@ -371,10 +377,13 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
   }
 
   /* ---------- name: kept in the field and remembered on this phone ---------- */
-  var nameEl = $('name');
-  try { nameEl.value = localStorage.getItem('dylan50.name') || ''; } catch (e) {}
-  nameEl.addEventListener('input', function () { try { localStorage.setItem('dylan50.name', nameEl.value); } catch (e) {} });
-  nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameEl.blur(); });
+  var nameEl = $('name'), contactEl = $('contact');
+  [[nameEl, 'dylan50.name'], [contactEl, 'dylan50.contact']].forEach(function (f) {
+    var el = f[0], key = f[1];
+    try { el.value = localStorage.getItem(key) || ''; } catch (e) {}
+    el.addEventListener('input', function () { try { localStorage.setItem(key, el.value); } catch (e) {} });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') el.blur(); });
+  });
 
   /* ---------- state ---------- */
   var stream = null, recorder = null, chunks = [], facing = 'user';
@@ -639,9 +648,9 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
 
   function runUpload() {
     var blob = clip.blob, size = blob.size, failures = 0, lastMs = 4000;
-    var name = nameEl.value.trim();
+    var name = nameEl.value.trim(), contact = contactEl.value.trim();
     function begin() {
-      return api({ action: 'start', name: name, mimeType: clip.type, ext: clip.ext, size: size, source: clip.source })
+      return api({ action: 'start', name: name, contact: contact, mimeType: clip.type, ext: clip.ext, size: size, source: clip.source })
         .then(function (r) { up = { id: r.id, offset: 0 }; });
     }
     function resync() {
