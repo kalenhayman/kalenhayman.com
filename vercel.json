@@ -161,5 +161,16 @@
       "destination": "/start-intake",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/dylan50",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
   ]
 }

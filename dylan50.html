@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dylan's 50th — Record your birthday video</title>
+<!-- Private page for friends and family: shared by link only. Not in any menu, not in the sitemap, not indexed. kalenhayman.com only. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Record a short birthday video for Dylan's 50th, right from your phone.">
+<meta property="og:title" content="Record a birthday video for Dylan's 50th">
+<meta property="og:description" content="Film vertical, keep it under 60 seconds, find good light. No sign-in needed.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  /* kalenhayman.com only: any other host (e.g. a sister site sharing files) is sent to the real page. */
+  (function () {
+    var h = location.hostname;
+    var ok = location.protocol === 'file:' || h === 'kalenhayman.com' || h === 'www.kalenhayman.com' ||
+             h === 'localhost' || h === '127.0.0.1' || /\.vercel\.app$/.test(h);
+    if (!ok) location.replace('https://www.kalenhayman.com/dylan50');
+  })();
+</script>
+<style>
+:root {
+  --ink: #000000;
+  --paper: #FFFFFF;
+  --accent: #D8FE00;          /* KH neon: fills only, never text on white */
+  --grey: #6B6B6B;
+  --line: #E4E4E2;
+  --soft: #F4F4F2;
+  --sans: system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto, sans-serif;
+  --pad: max(20px, env(safe-area-inset-left));
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+body { min-height: 100vh; min-height: 100dvh; overflow-x: hidden; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- page screens (white) ---------- */
+.page {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: max(28px, env(safe-area-inset-top)) var(--pad) max(20px, env(safe-area-inset-bottom));
+  max-width: 520px; margin: 0 auto;
+}
+.page main { flex: 1; display: flex; flex-direction: column; }
+.eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+  margin: 0 0 18px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 18px; height: 6px; background: var(--accent); display: inline-block; transform: skewX(-12deg); }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; }
+h1 { font-size: clamp(40px, 12vw, 58px); }
+h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
+.lede { margin: 16px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink); max-width: 34ch; }
+.muted { color: var(--grey); }
+.spacer { flex: 1; min-height: 28px; }
+
+.field { margin-top: 40px; }
+.field label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--grey); margin-bottom: 6px; }
+.field input {
+  width: 100%; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0;
+  padding: 12px 0 10px; font: inherit; font-size: 20px; background: transparent; color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.field input::placeholder { color: #B2B2AF; }
+.field input:focus { outline: none; border-bottom-width: 3px; padding-bottom: 8.5px; }
+
+.actions { display: grid; gap: 12px; margin-top: 28px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: 64px; padding: 0 20px; border-radius: 0;
+  font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  transition: transform .12s ease, background .2s ease;
+  text-decoration: none;
+}
+.btn:active { transform: scale(.985); }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-big { min-height: 76px; font-size: 15px; }
+.btn .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); flex: none; }
+.btn-link {
+  background: none; border: 0; min-height: 52px; width: 100%;
+  font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px;
+}
+
+.foot {
+  margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--grey);
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.foot a { color: inherit; text-decoration: none; }
+
+/* progress */
+.pct { font-size: clamp(64px, 22vw, 104px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-top: 36px; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; background: var(--soft); margin-top: 20px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .4s ease; }
+.bar.is-done > i { background: var(--accent); }
+
+/* help cards */
+.option { margin-top: 26px; padding-top: 20px; border-top: 1.5px solid var(--ink); }
+.option .tag { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
+.option .tag em { font-style: normal; background: var(--accent); padding: 3px 7px; letter-spacing: .16em; }
+.option h3 { font-size: 20px; margin: 10px 0 0; letter-spacing: -0.01em; }
+.option .btn { margin-top: 16px; }
+.steps { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.45; }
+.steps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 0; }
+.steps b { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 4px; }
+.check { width: 72px; height: 72px; background: var(--accent); display: grid; place-items: center; margin-bottom: 28px; }
+.check svg { width: 34px; height: 34px; }
+
+/* ---------- camera + review (full-bleed, dark like a camera) ---------- */
+.stage { position: fixed; inset: 0; background: #000; color: #fff; overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.stage video.mirror { transform: scaleX(-1); }
+.stage video.contain { object-fit: contain; }
+.topbar {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  padding: max(14px, env(safe-area-inset-top)) var(--pad) 30px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+.icon-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,.45); color: #fff; display: grid; place-items: center;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.icon-btn svg { width: 24px; height: 24px; }
+.icon-btn.ghost { visibility: hidden; }
+.timer {
+  display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px;
+  background: rgba(0,0,0,.5); font-size: 15px; font-weight: 600; letter-spacing: .06em;
+  font-variant-numeric: tabular-nums; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.timer i { width: 10px; height: 10px; border-radius: 50%; background: #fff; opacity: .5; }
+.timer.is-rec i { background: var(--accent); opacity: 1; animation: blink 1s steps(2, start) infinite; }
+.timer.is-late { background: var(--accent); color: #000; }
+.timer.is-late i { background: #000; }
+@keyframes blink { to { visibility: hidden; } }
+.hint {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 2;
+  top: calc(max(14px, env(safe-area-inset-top)) + 70px);
+  background: rgba(0,0,0,.55); padding: 8px 14px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.turn { display: none; }
+@media (orientation: landscape) and (max-height: 540px) {
+  .turn { display: block; }
+}
+.bottombar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 40px var(--pad) max(22px, env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6));
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.shutter {
+  width: 88px; height: 88px; border-radius: 50%; border: 5px solid #fff; background: transparent;
+  display: grid; place-items: center; padding: 0;
+}
+.shutter i { width: 66px; height: 66px; border-radius: 50%; background: var(--accent); transition: all .2s ease; }
+.shutter.is-rec i { width: 34px; height: 34px; border-radius: 6px; }
+.shutter:disabled { opacity: .4; }
+.shutter-label { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+.review-meta { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+.row2 { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; width: 100%; max-width: 520px; }
+.stage .btn { border-color: #fff; background: rgba(0,0,0,.35); color: #fff; }
+.stage .btn-accent { background: var(--accent); border-color: var(--accent); color: #000; }
+.play-overlay {
+  position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; display: grid; place-items: center;
+}
+.play-overlay span { width: 84px; height: 84px; border-radius: 50%; background: rgba(0,0,0,.5); display: grid; place-items: center; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.play-overlay svg { width: 30px; height: 30px; margin-left: 4px; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; opacity: .8; }
+
+@media (min-width: 700px) {
+  .page { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Landing -->
+<section class="page" id="s-home">
+  <main>
+    <p class="eyebrow">Dylan's 50th</p>
+    <h1>Record your birthday video.</h1>
+    <p class="lede">Film vertical, keep it under 60 seconds, find good light.</p>
+
+    <div class="field">
+      <label for="name">Your name — so Dylan knows who it's from</label>
+      <input id="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="60"
+             placeholder="Optional">
+    </div>
+
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn btn-accent btn-big" id="go-record" type="button"><span class="dot" aria-hidden="true"></span>Record</button>
+      <button class="btn" id="go-file" type="button">Upload from camera roll</button>
+    </div>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<!-- 2. Camera -->
+<section class="stage" id="s-camera" hidden aria-label="Camera">
+  <video id="live" playsinline muted autoplay></video>
+  <div class="loading" id="cam-loading">Opening camera…</div>
+  <div class="topbar">
+    <button class="icon-btn" id="cam-close" type="button" aria-label="Close camera">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="timer" id="timer"><i aria-hidden="true"></i><span id="timer-text">0:00</span></span>
+    <button class="icon-btn" id="cam-flip" type="button" aria-label="Switch camera">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-2.5H9L7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M9 13.5a3 3 0 0 1 5.1-2.1M15 12.5a3 3 0 0 1-5.1 2.1"/><path d="M14.6 9.4v2h-2M9.4 16.6v-2h2"/></svg>
+    </button>
+  </div>
+  <div class="hint turn">Turn your phone upright</div>
+  <div class="bottombar">
+    <button class="shutter" id="shutter" type="button" aria-label="Start recording" disabled><i></i></button>
+    <span class="shutter-label" id="shutter-label">Tap to record</span>
+  </div>
+</section>
+
+<!-- 3. Review -->
+<section class="stage" id="s-review" hidden aria-label="Review your video">
+  <video id="playback" playsinline class="contain"></video>
+  <button class="play-overlay" id="play-overlay" type="button" aria-label="Play your video">
+    <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+  </button>
+  <div class="bottombar">
+    <span class="review-meta" id="review-meta"></span>
+    <div class="row2">
+      <button class="btn" id="retake" type="button">Retake</button>
+      <button class="btn btn-accent" id="upload" type="button">Upload</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Uploading -->
+<section class="page" id="s-uploading" hidden>
+  <main>
+    <p class="eyebrow">Sending to Dylan</p>
+    <h2>Uploading your video.</h2>
+    <p class="lede muted">Keep this page open until it's done.</p>
+    <div class="pct" id="pct" aria-live="polite">0%</div>
+    <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p class="muted" id="up-note" style="margin-top:14px;font-size:14px;">&nbsp;</p>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<!-- 5. Success -->
+<section class="page" id="s-done" hidden>
+  <main>
+    <div class="spacer" style="flex:.5"></div>
+    <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="square"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+    <p class="eyebrow">Dylan's 50th</p>
+    <h2>Thanks — your video is in.</h2>
+    <p class="lede muted">Thank you for being part of it.</p>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn" id="another" type="button">Record another</button>
+    </div>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<!-- 6. File too big (friendly, not an error) -->
+<section class="page" id="s-toobig" hidden>
+  <main>
+    <p class="eyebrow">One quick fix</p>
+    <h2 id="toobig-title">That video is too big to send this way.</h2>
+    <p class="lede">No problem, two easy fixes:</p>
+
+    <div class="option">
+      <div class="tag"><span>Option A</span><em>Recommended</em></div>
+      <h3>Record it here instead</h3>
+      <p class="muted" style="margin:6px 0 0;font-size:15px;line-height:1.45;">The recorder on this page sets the quality for you.</p>
+      <button class="btn btn-accent btn-big" id="toobig-record" type="button"><span class="dot" aria-hidden="true"></span>Record it here instead</button>
+    </div>
+
+    <div class="option">
+      <div class="tag"><span>Option B</span></div>
+      <h3>Trim or shrink it first</h3>
+      <ul class="steps">
+        <li><b>iPhone</b>Open the video in Photos → Edit → drag the ends to trim → Done. Then come back and pick it again.</li>
+        <li><b>Still too big?</b>Settings → Camera → Record Video → choose 1080p, then re-record.</li>
+        <li><b>Android</b>Open it in Gallery or Photos → Edit → trim → Save as copy. Then come back and pick it again.</li>
+      </ul>
+      <button class="btn" id="toobig-pick" type="button">Pick a video again</button>
+    </div>
+    <button class="btn-link" id="toobig-back" type="button" style="margin-top:12px;">Back</button>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<!-- 7. Upload didn't go through -->
+<section class="page" id="s-failed" hidden>
+  <main>
+    <p class="eyebrow">Not sent yet</p>
+    <h2>That didn't go through.</h2>
+    <p class="lede" id="failed-safe">Your video is safe on your phone.</p>
+    <p class="lede muted" id="failed-why" style="font-size:15px;">Usually it's a wifi or signal drop. Trying again picks up where it left off.</p>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn btn-accent btn-big" id="retry" type="button">Try again</button>
+      <button class="btn" id="failed-record" type="button">Record it here instead</button>
+      <button class="btn-link" id="failed-home" type="button">Start over</button>
+    </div>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<!-- 8. Camera couldn't open -->
+<section class="page" id="s-camerr" hidden>
+  <main>
+    <p class="eyebrow">Camera</p>
+    <h2 id="camerr-title">We couldn't open your camera.</h2>
+    <p class="lede" id="camerr-body"></p>
+    <ul class="steps" id="camerr-steps">
+      <li><b>iPhone</b>Settings → Safari → Camera and Microphone → Allow. Then come back and tap Try again.</li>
+      <li><b>Android</b>Tap the icon left of the web address → Permissions → turn on Camera and Microphone. Then tap Try again.</li>
+      <li><b>Opened from Instagram, Facebook or WhatsApp?</b>Tap ••• and choose “Open in Safari” or “Open in Chrome”.</li>
+    </ul>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn btn-accent btn-big" id="camerr-retry" type="button">Try again</button>
+      <button class="btn" id="camerr-file" type="button">Upload from camera roll</button>
+      <button class="btn-link" id="camerr-home" type="button">Back</button>
+    </div>
+  </main>
+  <footer class="foot"><span>Kalen Hayman</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a></footer>
+</section>
+
+<input type="file" id="file-roll" accept="video/*" hidden>
+<input type="file" id="file-cam" accept="video/*" capture="user" hidden>
+
+<script>
+/* ===================== CONFIG ===================== */
+/* Paste the Apps Script web app URL here (Deploy → Manage deployments → Web app URL, ends in /exec). */
+var UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbwTn5PSDLfpS8f_4uQhAls1SL3wFyPpXwUJw3qWA4vo3Rouzrzi6mpAgvumr4DTr0QE/exec';
+
+var MAX_FILE_BYTES = 45 * 1024 * 1024;  /* camera-roll picks over this get the friendly "too big" screen */
+var MAX_SECONDS = 90;                   /* recording auto-stops here */
+var SOFT_SECONDS = 60;                  /* timer turns neon past this: "wrap up" */
+var VIDEO_BPS = 2500000;                /* 720p at 2.5 Mbps: 90 s ≈ 29 MB */
+var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a multiple of 256 KB) */
+/* ================================================== */
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['s-home', 's-camera', 's-review', 's-uploading', 's-done', 's-toobig', 's-failed', 's-camerr'];
+  function show(id) {
+    screens.forEach(function (s) { $(s).hidden = s !== id; });
+    document.querySelector('meta[name=theme-color]').content = (id === 's-camera' || id === 's-review') ? '#000000' : '#FFFFFF';
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- name: kept in the field and remembered on this phone ---------- */
+  var nameEl = $('name');
+  try { nameEl.value = localStorage.getItem('dylan50.name') || ''; } catch (e) {}
+  nameEl.addEventListener('input', function () { try { localStorage.setItem('dylan50.name', nameEl.value); } catch (e) {} });
+  nameEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') nameEl.blur(); });
+
+  /* ---------- state ---------- */
+  var stream = null, recorder = null, chunks = [], facing = 'user';
+  var recStart = 0, tickTimer = null, recSeconds = 0, recording = false;
+  var clip = null;   /* { blob, type, ext, seconds, source: 'recorded' | 'file' } */
+  var up = null;     /* { id, offset } for the in-progress upload of `clip` */
+  var uploading = false, wakeLock = null;
+
+  function fmtTime(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function fmtSize(b) {
+    if (b >= 1024 * 1024 * 1024) return (b / 1073741824).toFixed(1) + ' GB';
+    return Math.max(1, Math.round(b / 1048576)) + ' MB';
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---------- recording ---------- */
+  var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+
+  function pickMime() {
+    var list = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
+                'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    for (var i = 0; i < list.length; i++) { try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {} }
+    return '';
+  }
+
+  function stopStream() {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+    $('live').srcObject = null;
+  }
+
+  function openCamera() {
+    if (!canRecord) { $('file-cam').click(); return; }   /* old browsers: the phone's own camera app */
+    show('s-camera');
+    $('cam-loading').hidden = false;
+    $('shutter').disabled = true;
+    setRecUI(false);
+    $('timer-text').textContent = '0:00 / ' + fmtTime(MAX_SECONDS);
+    stopStream();
+    /* 720p max in either orientation; phones rotate it to 720×1280 when held upright. */
+    var sized = { facingMode: facing, width: { ideal: 1280, max: 1280 }, height: { ideal: 720, max: 1280 }, frameRate: { ideal: 30, max: 30 } };
+    var audio = { echoCancellation: true, noiseSuppression: true };
+    navigator.mediaDevices.getUserMedia({ video: sized, audio: audio })
+      .catch(function (err) {
+        if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError')) {
+          return navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: audio });
+        }
+        throw err;
+      })
+      .then(function (s) {
+        if ($('s-camera').hidden) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s;
+        var v = $('live');
+        v.srcObject = s;
+        v.classList.toggle('mirror', facing === 'user');
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        $('cam-loading').hidden = true;
+        $('shutter').disabled = false;
+        s.getTracks().forEach(function (t) { t.addEventListener('ended', function () { if (recording) stopRecording(); }); });
+      })
+      .catch(cameraError);
+  }
+
+  function cameraError(err) {
+    stopStream();
+    var n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') {
+      $('camerr-title').textContent = 'Your camera is blocked for this page.';
+      $('camerr-body').textContent = 'To record here, allow camera and microphone access:';
+      $('camerr-steps').hidden = false;
+    } else if (n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError') {
+      $('camerr-title').textContent = "We couldn't find a camera.";
+      $('camerr-body').textContent = 'If you already filmed your video, upload it from your camera roll instead.';
+      $('camerr-steps').hidden = true;
+    } else if (n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError') {
+      $('camerr-title').textContent = 'Your camera is busy.';
+      $('camerr-body').textContent = 'Close any other app using the camera (FaceTime, Zoom, another tab), then try again.';
+      $('camerr-steps').hidden = true;
+    } else {
+      $('camerr-title').textContent = "We couldn't open your camera.";
+      $('camerr-body').textContent = 'Try allowing camera and microphone access, or upload a video you already filmed:';
+      $('camerr-steps').hidden = false;
+    }
+    show('s-camerr');
+  }
+
+  function setRecUI(on) {
+    $('shutter').classList.toggle('is-rec', on);
+    $('shutter').setAttribute('aria-label', on ? 'Stop recording' : 'Start recording');
+    $('shutter-label').textContent = on ? 'Tap to stop' : 'Tap to record';
+    $('timer').classList.toggle('is-rec', on);
+    $('timer').classList.remove('is-late');
+    $('cam-close').classList.toggle('ghost', on);
+    $('cam-flip').classList.toggle('ghost', on);
+  }
+
+  function startRecording() {
+    if (!stream || recording) return;
+    chunks = [];
+    var mime = pickMime();
+    var opts = { videoBitsPerSecond: VIDEO_BPS, audioBitsPerSecond: 128000 };
+    if (mime) opts.mimeType = mime;
+    try { recorder = new MediaRecorder(stream, opts); }
+    catch (e) { try { recorder = new MediaRecorder(stream); } catch (e2) { cameraError(e2); return; } }
+    recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = finishRecording;
+    recorder.start(1000);
+    recording = true;
+    recStart = performance.now();
+    setRecUI(true);
+    tick();
+    tickTimer = setInterval(tick, 250);
+  }
+
+  function tick() {
+    recSeconds = (performance.now() - recStart) / 1000;
+    $('timer-text').textContent = fmtTime(recSeconds) + ' / ' + fmtTime(MAX_SECONDS);
+    $('timer').classList.toggle('is-late', recSeconds >= SOFT_SECONDS);
+    if (recSeconds >= SOFT_SECONDS) $('shutter-label').textContent = 'Wrap up — stops at ' + fmtTime(MAX_SECONDS);
+    if (recSeconds >= MAX_SECONDS) stopRecording();
+  }
+
+  function stopRecording() {
+    if (!recording) return;
+    recording = false;
+    clearInterval(tickTimer);
+    setRecUI(false);
+    $('shutter').disabled = true;
+    try { recorder.stop(); } catch (e) { finishRecording(); }
+  }
+
+  function finishRecording() {
+    var type = (recorder && recorder.mimeType) || (chunks[0] && chunks[0].type) || 'video/mp4';
+    var base = type.split(';')[0];
+    var blob = new Blob(chunks, { type: base });
+    chunks = [];
+    stopStream();
+    if (!blob.size) { openCamera(); return; }
+    setClip({ blob: blob, type: base, ext: base.indexOf('webm') > -1 ? 'webm' : 'mp4', seconds: Math.min(recSeconds, MAX_SECONDS), source: 'recorded' });
+  }
+
+  /* ---------- clip review ---------- */
+  var playUrl = null;
+  function setClip(c) {
+    clip = c;
+    up = null;
+    var v = $('playback');
+    if (playUrl) URL.revokeObjectURL(playUrl);
+    playUrl = URL.createObjectURL(c.blob);
+    v.src = playUrl;
+    v.controls = false;
+    $('play-overlay').hidden = false;
+    $('retake').textContent = c.source === 'file' ? 'Choose another' : 'Retake';
+    $('review-meta').textContent = (c.seconds ? fmtTime(c.seconds) + ' · ' : '') + fmtSize(c.blob.size);
+    show('s-review');
+  }
+  $('play-overlay').addEventListener('click', function () {
+    var v = $('playback');
+    $('play-overlay').hidden = true;
+    v.controls = true;
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+  $('playback').addEventListener('ended', function () { $('play-overlay').hidden = false; $('playback').controls = false; });
+
+  /* ---------- camera roll ---------- */
+  function guessType(f) {
+    if (f.type && f.type.indexOf('video/') === 0) return f.type;
+    var ext = (f.name.split('.').pop() || '').toLowerCase();
+    return { mov: 'video/quicktime', mp4: 'video/mp4', m4v: 'video/x-m4v', webm: 'video/webm', '3gp': 'video/3gpp', mkv: 'video/x-matroska', avi: 'video/x-msvideo' }[ext] || '';
+  }
+  function readMeta(file) {
+    /* duration + resolution when the browser can read them; never blocks for long */
+    return new Promise(function (resolve) {
+      var v = document.createElement('video'), url = URL.createObjectURL(file), done = false;
+      function finish(m) { if (done) return; done = true; URL.revokeObjectURL(url); v.removeAttribute('src'); resolve(m); }
+      v.preload = 'metadata'; v.muted = true; v.playsInline = true;
+      v.onloadedmetadata = function () { finish({ w: v.videoWidth, h: v.videoHeight, d: isFinite(v.duration) ? v.duration : 0 }); };
+      v.onerror = function () { finish({}); };
+      setTimeout(function () { finish({}); }, 3000);
+      v.src = url;
+    });
+  }
+  function onFilePicked(input) {
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f) return;
+    var type = guessType(f);
+    readMeta(f).then(function (m) {
+      if (f.size > MAX_FILE_BYTES) {
+        var longSide = Math.max(m.w || 0, m.h || 0);
+        var why = longSide >= 2160 ? 'filmed in 4K' : (longSide ? 'filmed in high quality' : 'probably filmed in 4K');
+        $('toobig-title').textContent = 'That video is ' + fmtSize(f.size) + ' — ' + why + ", and it's too big to send this way.";
+        show('s-toobig');
+        return;
+      }
+      if (!type) type = 'video/mp4';
+      var ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (!/^[a-z0-9]{2,5}$/.test(ext)) ext = type.indexOf('quicktime') > -1 ? 'mov' : 'mp4';
+      setClip({ blob: f, type: type, ext: ext, seconds: m.d || 0, source: 'file' });
+    });
+  }
+  $('file-roll').addEventListener('change', function () { onFilePicked(this); });
+  $('file-cam').addEventListener('change', function () { onFilePicked(this); });
+
+  /* ---------- upload ----------
+     The video goes to the Apps Script in 4 MB base64 pieces; the script feeds them
+     into one Google Drive resumable upload, so a dropped connection resumes instead
+     of starting over, and the progress bar is real. */
+  function api(body) {
+    /* text/plain keeps this a "simple" request: no CORS preflight, which Apps Script can't answer. */
+    return fetch(UPLOAD_URL, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) { var e = new Error((j && j.error) || 'Upload refused'); e.code = j && j.code; e.fatal = !!(j && j.fatal); throw e; }
+        return j;
+      });
+  }
+  function toBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { var s = String(r.result); resolve(s.slice(s.indexOf(',') + 1)); };
+      r.onerror = function () { reject(r.error || new Error('read failed')); };
+      r.readAsDataURL(blob);
+    });
+  }
+  function setProgress(frac, animateTo, ms) {
+    var bar = $('bar').firstElementChild, p = Math.round(frac * 100);
+    $('pct').textContent = p + '%';
+    $('bar').setAttribute('aria-valuenow', p);
+    bar.style.transition = 'none';
+    bar.style.width = (frac * 100) + '%';
+    if (animateTo != null) {
+      void bar.offsetWidth;
+      bar.style.transition = 'width ' + Math.max(300, ms) + 'ms linear';
+      bar.style.width = (animateTo * 100 * 0.97 + frac * 100 * 0.03) + '%';
+    }
+  }
+
+  function startUpload() {
+    if (!clip || uploading) return;
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(UPLOAD_URL)) {
+      failed('setup');
+      return;
+    }
+    uploading = true;
+    $('bar').classList.remove('is-done');
+    $('up-note').innerHTML = '&nbsp;';
+    show('s-uploading');
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }).catch(function () {}); } catch (e) {}
+    runUpload().then(function () {
+      uploading = false; releaseWake();
+      setProgress(1);
+      $('bar').classList.add('is-done');
+      setTimeout(function () { show('s-done'); }, 450);
+      try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
+    }, function (err) {
+      uploading = false; releaseWake();
+      failed(err && err.code === 'rejected' ? 'rejected' : 'network');
+    });
+  }
+  function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
+  function runUpload() {
+    var blob = clip.blob, size = blob.size, failures = 0, lastMs = 4000;
+    var name = nameEl.value.trim();
+    function begin() {
+      return api({ action: 'start', name: name, mimeType: clip.type, ext: clip.ext, size: size, source: clip.source })
+        .then(function (r) { up = { id: r.id, offset: 0 }; });
+    }
+    function resync() {
+      return api({ action: 'status', id: up.id }).then(function (r) {
+        if (r.done) return true;
+        up.offset = r.received || 0; return false;
+      });
+    }
+    function step() {
+      if (up.offset >= size) {
+        return resync().then(function (done) { if (!done) throw new Error('incomplete'); });
+      }
+      var end = Math.min(up.offset + CHUNK_BYTES, size), t0 = Date.now();
+      setProgress(up.offset / size, end / size, lastMs);
+      return toBase64(blob.slice(up.offset, end))
+        .then(function (data) { return api({ action: 'chunk', id: up.id, offset: up.offset, data: data }); })
+        .then(function (r) {
+          failures = 0; lastMs = Date.now() - t0;
+          $('up-note').innerHTML = '&nbsp;';
+          if (r.done) return;
+          up.offset = r.received;
+          return step();
+        }, recover);
+    }
+    function recover(err) {
+      if (err && err.code === 'expired') { up = null; return sleep(800).then(begin).then(step); }
+      if ((err && err.fatal) || ++failures > 4) throw err;
+      $('up-note').textContent = 'Connection hiccup — retrying…';
+      setProgress(up.offset / size);
+      return sleep(1500 * failures)
+        .then(function () { return resync().catch(function () { return false; }); })
+        .then(function (done) { return done ? undefined : step(); });
+    }
+    var first = up ? resync().then(function (done) { return done ? undefined : step(); }, function (err) {
+      if (err && err.code === 'expired') { up = null; return begin().then(step); }
+      return recover(err);
+    }) : begin().then(step, function (err) {
+      if (err && err.fatal) throw err;
+      return sleep(1500).then(begin).then(step);
+    });
+    setProgress(up ? up.offset / size : 0);
+    return first;
+  }
+
+  function failed(kind) {
+    var safe = clip && clip.source === 'file' ? 'Your video is safe on your phone.' : "Your video is still here — keep this page open and try again.";
+    $('failed-safe').textContent = safe;
+    if (kind === 'setup') {
+      $('failed-why').textContent = "Uploads aren't switched on yet. Please let Kalen know.";
+    } else if (kind === 'rejected') {
+      $('failed-why').textContent = "That file couldn't be accepted. Recording it here usually fixes it.";
+    } else {
+      $('failed-why').textContent = "Usually it's a wifi or signal drop. Trying again picks up where it left off.";
+    }
+    show('s-failed');
+  }
+
+  /* ---------- wiring ---------- */
+  $('go-record').addEventListener('click', openCamera);
+  $('go-file').addEventListener('click', function () { $('file-roll').click(); });
+  $('cam-close').addEventListener('click', function () { if (recording) return; stopStream(); show('s-home'); });
+  $('cam-flip').addEventListener('click', function () { if (recording) return; facing = facing === 'user' ? 'environment' : 'user'; openCamera(); });
+  $('shutter').addEventListener('click', function () { if (recording) stopRecording(); else startRecording(); });
+  $('retake').addEventListener('click', function () {
+    $('playback').pause();
+    if (clip && clip.source === 'file') $('file-roll').click(); else openCamera();
+  });
+  $('upload').addEventListener('click', function () { $('playback').pause(); startUpload(); });
+  $('retry').addEventListener('click', startUpload);
+  $('failed-record').addEventListener('click', openCamera);
+  $('failed-home').addEventListener('click', function () { show('s-home'); });
+  $('another').addEventListener('click', function () { clip = null; up = null; show('s-home'); });
+  $('toobig-record').addEventListener('click', openCamera);
+  $('toobig-pick').addEventListener('click', function () { $('file-roll').click(); });
+  $('toobig-back').addEventListener('click', function () { show('s-home'); });
+  $('camerr-retry').addEventListener('click', openCamera);
+  $('camerr-file').addEventListener('click', function () { $('file-roll').click(); });
+  $('camerr-home').addEventListener('click', function () { show('s-home'); });
+
+  /* Don't lose a recording or an upload to a stray swipe-back. */
+  window.addEventListener('beforeunload', function (e) {
+    if (uploading || recording || (clip && clip.source === 'recorded' && $('s-done').hidden)) { e.preventDefault(); e.returnValue = ''; }
+  });
+  /* Leaving the tab mid-recording: stop cleanly so the clip isn't lost. */
+  document.addEventListener('visibilitychange', function () { if (document.hidden && recording) stopRecording(); });
+})();
+</script>
+</body>
+</html>
