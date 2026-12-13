@@ -121,6 +121,7 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
 .steps li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .steps li:last-child { border-bottom: 0; }
 .steps b { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 4px; }
+.err-detail { margin: 18px 0 0; padding: 10px 12px; background: var(--soft); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--grey); word-break: break-word; }
 .check { width: 72px; height: 72px; background: var(--accent); display: grid; place-items: center; margin-bottom: 28px; }
 .check svg { width: 34px; height: 34px; }
 
@@ -325,6 +326,7 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
     <h2>That didn't go through.</h2>
     <p class="lede" id="failed-safe">Your video is safe on your phone.</p>
     <p class="lede muted" id="failed-why" style="font-size:15px;">Usually it's a wifi or signal drop. Trying again picks up where it left off.</p>
+    <p class="err-detail" id="failed-detail" hidden></p>
     <div class="spacer"></div>
     <div class="actions">
       <button class="btn btn-accent btn-big" id="retry" type="button">Try again</button>
@@ -599,10 +601,25 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
      of starting over, and the progress bar is real. */
   function api(body) {
     /* text/plain keeps this a "simple" request: no CORS preflight, which Apps Script can't answer. */
+    /* Every failure carries a plain-English .detail, shown in small print on the failure screen. */
+    function bad(detail, code) { var e = new Error(detail); e.detail = detail; e.code = code || 'network'; return e; }
     return fetch(UPLOAD_URL, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (err) {
+        /* Apps Script answered with a sign-in or error page (no CORS header), or no connection. */
+        throw bad("Couldn't reach the upload script [" + body.action + ': ' + ((err && err.message) || 'blocked') + ']. If wifi is fine, the script needs Who has access: Anyone, and authorize run again.');
+      })
+      .then(function (r) {
+        if (!r.ok) throw bad('Upload script replied HTTP ' + r.status + ' [' + body.action + ']', 'server');
+        return r.text().then(function (t) {
+          try { return JSON.parse(t); }
+          catch (e) { throw bad('Upload script sent a page instead of data [' + body.action + ']: ' + t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140), 'server'); }
+        });
+      })
       .then(function (j) {
-        if (!j || !j.ok) { var e = new Error((j && j.error) || 'Upload refused'); e.code = j && j.code; e.fatal = !!(j && j.fatal); throw e; }
+        if (!j || !j.ok) {
+          var e = bad('Upload script said: ' + ((j && j.error) || 'refused') + ' [' + body.action + ']', (j && j.code) || 'server');
+          e.fatal = !!(j && j.fatal); throw e;
+        }
         return j;
       });
   }
@@ -647,7 +664,7 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
       try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
     }, function (err) {
       uploading = false; releaseWake();
-      failed(err && err.code === 'rejected' ? 'rejected' : 'network');
+      failed(err && err.code === 'rejected' ? 'rejected' : (err && err.code === 'network' ? 'network' : 'server'), err && (err.detail || err.message));
     });
   }
   function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
@@ -701,16 +718,20 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
     return first;
   }
 
-  function failed(kind) {
+  function failed(kind, detail) {
     var safe = clip && clip.source === 'file' ? 'Your video is safe on your phone.' : "Your video is still here — keep this page open and try again.";
     $('failed-safe').textContent = safe;
     if (kind === 'setup') {
       $('failed-why').textContent = "Uploads aren't switched on yet. Please let Kalen know.";
     } else if (kind === 'rejected') {
       $('failed-why').textContent = "That file couldn't be accepted. Recording it here usually fixes it.";
+    } else if (kind === 'server') {
+      $('failed-why').textContent = "Something went wrong on our end, not yours. Try again in a minute.";
     } else {
       $('failed-why').textContent = "Usually it's a wifi or signal drop. Trying again picks up where it left off.";
     }
+    $('failed-detail').textContent = detail ? 'Details: ' + detail : '';
+    $('failed-detail').hidden = !detail;
     show('s-failed');
   }
 
