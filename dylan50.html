@@ -71,6 +71,10 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
   -webkit-appearance: none; appearance: none;
 }
 .field-next { margin-top: 26px; }
+.field .req { color: var(--ink); }
+.field-err { margin: 10px 0 0; font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.field-err::before { content: ""; width: 10px; height: 10px; background: var(--accent); outline: 1.5px solid var(--ink); flex: none; }
+.field.is-bad input { border-bottom-width: 3px; padding-bottom: 8.5px; }
 .field input::placeholder { color: #B2B2AF; }
 .field input:focus { outline: none; border-bottom-width: 3px; padding-bottom: 8.5px; }
 
@@ -201,14 +205,15 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; }
     <p class="lede">Film vertical, keep it under 60 seconds, face a daytime window for good lighting.</p>
 
     <div class="field">
-      <label for="name">Your name — so Dylan knows who it's from</label>
+      <label for="name">Your name</label>
       <input id="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="done" maxlength="60"
              placeholder="Optional">
     </div>
     <div class="field field-next">
-      <label for="contact">Email or phone — in case we need to reach you</label>
-      <input id="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false"
-             enterkeyhint="done" maxlength="100" placeholder="Optional">
+      <label for="contact">Email or phone <span class="req">— required</span></label>
+      <input id="contact" type="text" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false"
+             enterkeyhint="done" maxlength="100" required aria-describedby="contact-err" placeholder="you@email.com or 555 123 4567">
+      <p class="field-err" id="contact-err" hidden>Add your email or phone number so we can reach you.</p>
     </div>
 
     <div class="spacer"></div>
@@ -624,6 +629,7 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
 
   function startUpload() {
     if (!clip || uploading) return;
+    if (needContact()) return;
     if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(UPLOAD_URL)) {
       failed('setup');
       return;
@@ -709,8 +715,25 @@ var CHUNK_BYTES = 4 * 1024 * 1024;      /* sent in 4 MB pieces (must stay a mult
   }
 
   /* ---------- wiring ---------- */
-  $('go-record').addEventListener('click', openCamera);
-  $('go-file').addEventListener('click', function () { $('file-roll').click(); });
+  /* Contact is required: a real email, or a phone number with at least 7 digits. */
+  function contactOk() {
+    var v = contactEl.value.trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || (/^[+()\d\s.\-]+$/.test(v) && v.replace(/\D/g, '').length >= 7);
+  }
+  function needContact() {
+    if (contactOk()) { $('contact-err').hidden = true; contactEl.parentNode.classList.remove('is-bad'); contactEl.removeAttribute('aria-invalid'); return false; }
+    show('s-home');
+    $('contact-err').hidden = false;
+    contactEl.parentNode.classList.add('is-bad');
+    contactEl.setAttribute('aria-invalid', 'true');
+    contactEl.focus();
+    contactEl.scrollIntoView({ block: 'center' });
+    return true;
+  }
+  contactEl.addEventListener('input', function () { if (!$('contact-err').hidden && contactOk()) needContact(); });
+
+  $('go-record').addEventListener('click', function () { if (!needContact()) openCamera(); });
+  $('go-file').addEventListener('click', function () { if (!needContact()) $('file-roll').click(); });
   $('cam-close').addEventListener('click', function () { if (recording) return; stopStream(); show('s-home'); });
   $('cam-flip').addEventListener('click', function () { if (recording) return; facing = facing === 'user' ? 'environment' : 'user'; openCamera(); });
   $('shutter').addEventListener('click', function () { if (recording) stopRecording(); else startRecording(); });
