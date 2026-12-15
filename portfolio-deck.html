@@ -132,9 +132,36 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 .m-site .r1 { grid-template-columns: 1.6fr .587fr .587fr; }
 .m-site .r2 { grid-template-columns: 1fr 1fr; }
 .m-site img { height: auto; }
+
+/* ---------- v3: format chip, call-to-action, clickable media ---------- */
+.fmt { display: inline-block; width: max-content; max-width: 100%; margin-top: 22px; background: var(--neon); color: var(--ink); padding: 10px 16px 9px; font-family: var(--mono); font-weight: 500; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; }
+.txt h2 { margin-top: 20px; }
+.txt p.desc { margin-top: 22px; font-size: 22px; }
+.cta { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; background: var(--ink); color: var(--paper); padding: 18px 22px; font-family: var(--mono); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.cta b { font-weight: 500; color: var(--neon); font-size: 19px; white-space: nowrap; }
+.cta span { font-size: 13px; color: #b9b9b6; letter-spacing: .12em; }
+.dark .cta span { color: #333; }
+.dark .cta { background: var(--neon); color: var(--ink); }
+.dark .cta b { color: var(--ink); }
+.hit { position: absolute; left: 680px; right: 80px; top: 80px; bottom: 110px; z-index: 2; }
+.hit span { position: absolute; right: 18px; bottom: 18px; background: var(--neon); color: var(--ink); padding: 12px 16px; font-family: var(--mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.m-outs { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.m-outs figcaption { background: rgba(0,0,0,.72); color: var(--neon); }
+/* intro: portrait background + résumé card */
+.about img.bg { position: absolute; top: 0; left: 380px; width: 1920px; height: 1080px; object-fit: cover; }
+.about .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, #000 22%, rgba(0,0,0,.86) 42%, rgba(0,0,0,0) 62%); }
+.about .in { position: absolute; left: 80px; top: 80px; bottom: 100px; width: 860px; display: flex; flex-direction: column; color: var(--paper); }
+.about h1 { font-size: 92px; line-height: 1; margin-top: 24px; }
+.about h1 .hl { display: inline-block; background: var(--neon); color: var(--ink); padding: 6px 12px 0; margin: 6px 0 0 -12px; }
+.about p.lede { font-size: 21px; line-height: 1.45; margin: 24px 0 0; color: #d6d6d3; max-width: 46ch; }
+.about .card { margin-top: auto; }
+.about .card div { grid-template-columns: 170px 1fr; padding: 8px 0; }
+.about .card dd { font-size: 17px; font-weight: 500; }
+.about .card dd b { font-weight: 700; }
 </style>
 </head>
 <body>
+
 <!-- 01 · Cover -->
 <section class="slide cover dark">
   <img class="bg" src="assets/projects/virtual-affair.jpg" alt="" style="object-position:70% 40%">
@@ -148,14 +175,22 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 </section>
 
 <!-- 02 · Intro -->
-<section class="slide intro">
-  <h1 class="display big"><span>I’m Kalen.</span><span>I design, direct</span><span class="hl">and produce.</span></h1>
-  <p class="line">Tell a story, build characters, design worlds. AI-native, start to finish, cut for every screen.<br><b>20 years. Vancouver. Working worldwide.</b></p>
-  <div class="side">
-    <h3 class="mono">What I make</h3>
-    <ul><li>Commercials</li><li>Films &amp; series</li><li>Campaigns &amp; stills</li><li>Branding &amp; editorial</li><li>Cast · original AI talent</li><li>Websites</li></ul>
-    <h3 class="mono">Selected clients</h3>
-    <p class="clients">Lucky Energy · Sequel · Kyle Kuzma · Aurora · Sony Music · Warner Music · Universal Music · Justin Bieber · MuchMusic · CBC · Cineplex · LCBO · Wrigley · Winners · Jim Beam · Red Bull · MSN · Tourism Toronto</p>
+<section class="slide about dark">
+  <img class="bg" src="assets/img/about-portrait.jpg" alt="">
+  <div class="shade"></div>
+  <div class="in">
+    <span class="mono tag">About · Résumé</span>
+    <h1 class="display">I’m Kalen.<br>I design, direct<br><span class="hl">and produce.</span></h1>
+    <p class="lede">Producing, directing, photography and AI-native content creation. 20 years across music videos, broadcast, branded content and live events; an AI-native creative practice since 2026.</p>
+    <dl class="card">
+      <div><dt>Role</dt><dd><b>AI art director</b> · director, producer, designer</dd></div>
+      <div><dt>2026 credits</dt><dd>Lead Designer, Lucky (Sequel) · Lead Designer, Aurora × Kyle Kuzma · Motion Picture Designer, Dupixent · Writer / Director / Designer, The Studio</dd></div>
+      <div><dt>Earlier</dt><dd>Music video producer for Sony, Warner and Universal (Alice in Chains, Tegan and Sara, Dear Rouge) · DoP, Justin Bieber segment · Producer, MuchMusic / CTV</dd></div>
+      <div><dt>AI toolkit</dt><dd>Image-to-video · AI avatars · Midjourney · Seedance · Runway · Magnific · ElevenLabs</dd></div>
+      <div><dt>Craft</dt><dd>Concept · writing · design · cinematography · photography · editing</dd></div>
+      <div><dt>Education</dt><dd>Academy of Art University, San Francisco · Media Studies</dd></div>
+      <div><dt>Base</dt><dd>Vancouver · working worldwide</dd></div>
+    </dl>
   </div>
   <div class="foot mono"><span>Kalen Hayman</span><span>02</span></div>
 </section>
@@ -164,16 +199,17 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">03 · Commercial</span>
+    <span class="fmt">Commercial · :30 · 16:9 + 9:16</span>
     <h2 class="display">Lucky Energy</h2>
     <p class="desc">A GTA-inspired concept ad, from a 27-frame storyboard to the final :30 and a vertical billboard. Cast, locations and score designed in-house.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Lucky Energy · OG Luck</dd></div>
-      <div><dt>Type</dt><dd>Concept commercial · AI · vertical billboard</dd></div>
+      <div><dt>Type</dt><dd>Concept commercial · AI</dd></div>
       <div><dt>Brand / Agency</dt><dd>Lucky Energy · Sequel · AVA Design</dd></div>
-      <div><dt>My role</dt><dd>Designer · storyboard, cast, locations, final cut</dd></div>
+      <div><dt>My role</dt><dd>Lead Designer</dd></div>
       <div><dt>Running time</dt><dd>:30</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/lucky">kalenhayman.com/lucky →</a>
+    <a class="cta" href="https://www.kalenhayman.com/lucky"><b>Watch the spot ▶</b><span>kalenhayman.com/lucky</span></a>
   </div>
   <div class="media m-lucky">
     <img src="assets/lucky/final/cut-05.jpg" alt="" style="object-position:50% 40%">
@@ -181,6 +217,7 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
     <img src="assets/lucky/final/cut-19.jpg" alt="">
     <img src="assets/lucky/final/cut-01.jpg" alt="">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/lucky"><span>▶ Watch the :30</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>03</span></div>
 </section>
 
@@ -188,22 +225,24 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">04 · Brand film</span>
+    <span class="fmt">Brand film · 2:23 · 16:9 + 9:16</span>
     <h2 class="display">Aurora × KUZ</h2>
     <p class="desc">24 hours with Kyle Kuzma, from private jet to the gym to dinner, for the lifestyle-concierge start-up he backs.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>An Aurora Original · 24 Hours with KUZ</dd></div>
-      <div><dt>Type</dt><dd>Brand launch film · 16:9 + 9:16</dd></div>
+      <div><dt>Type</dt><dd>Brand launch film · AI production</dd></div>
       <div><dt>Brand / Client</dt><dd>Aurora · ft. Kyle Kuzma</dd></div>
-      <div><dt>My role</dt><dd>Designer</dd></div>
+      <div><dt>My role</dt><dd>Lead Designer</dd></div>
       <div><dt>Running time</dt><dd>2:23</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/aurora">kalenhayman.com/aurora →</a>
+    <a class="cta" href="https://www.kalenhayman.com/aurora"><b>Watch the film ▶</b><span>kalenhayman.com/aurora</span></a>
   </div>
   <div class="media m-top2">
     <img src="assets/projects/aurora.jpg" alt="" style="object-position:60% 30%">
     <img src="assets/aurora/thumbs/02-private-jet.jpg" alt="">
     <img src="assets/aurora/thumbs/14-cracking-a-joke.jpg" alt="">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/aurora"><span>▶ Watch the film</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>04</span></div>
 </section>
 
@@ -211,21 +250,23 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">05 · Commercial</span>
+    <span class="fmt">TV spots · 2 × :60 · 16:9</span>
     <h2 class="display">Dupixent</h2>
     <p class="desc">Two animatic spots. Frames, characters and locations designed in-house, then animated, on a 7-day rush.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>“It All Adds Up” · “Jeff”</dd></div>
-      <div><dt>Type</dt><dd>Animatic TV spots</dd></div>
+      <div><dt>Type</dt><dd>Animatic TV spots · AI production</dd></div>
       <div><dt>Brand / Agency</dt><dd>DUPIXENT (dupilumab) · Paper Route</dd></div>
-      <div><dt>My role</dt><dd>Designer &amp; animator</dd></div>
+      <div><dt>My role</dt><dd>Motion Picture Designer</dd></div>
       <div><dt>Running time</dt><dd>2 × :60</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/dupixent">kalenhayman.com/dupixent →</a>
+    <a class="cta" href="https://www.kalenhayman.com/dupixent"><b>Watch the spots ▶</b><span>kalenhayman.com/dupixent</span></a>
   </div>
   <div class="media m-one" style="grid-template-rows:1fr 1fr">
     <img src="assets/img/dupixent-cover.jpg" alt="">
     <img src="assets/img/dupixent-jeff-cover.jpg" alt="" style="object-position:50% 35%">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/dupixent"><span>▶ Watch the spots</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>05</span></div>
 </section>
 
@@ -233,21 +274,30 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">06 · Series</span>
+    <span class="fmt">Web series · 6 episodes · 16:9 + 9:16</span>
     <h2 class="display">The Studio</h2>
-    <p class="desc">A micro-drama satire about avatars running the ad world. Every episode cut landscape and vertical.</p>
+    <p class="desc">A micro-drama satire about avatars running the ad world. Every episode cut landscape and vertical. Frames from the set:</p>
     <dl class="card">
-      <div><dt>Project</dt><dd>The Studio · Season 01, six episodes</dd></div>
-      <div><dt>Type</dt><dd>Micro-drama web series · 16:9 + 9:16</dd></div>
+      <div><dt>Project</dt><dd>The Studio · Season 01</dd></div>
+      <div><dt>Type</dt><dd>Micro-drama web series · AI production</dd></div>
       <div><dt>Brand / Client</dt><dd>Original series · AVA Design Studio</dd></div>
-      <div><dt>My role</dt><dd>Writer &amp; director</dd></div>
+      <div><dt>My role</dt><dd>Writer / Director / Designer</dd></div>
+      <div><dt>Running time</dt><dd>E01 0:44 · E02 1:02 · E03 1:14 · E04 1:05 · E05 1:07</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/the-studio">kalenhayman.com/the-studio →</a>
+    <a class="cta" href="https://www.kalenhayman.com/the-studio"><b>Watch the episodes ▶</b><span>kalenhayman.com/the-studio</span></a>
   </div>
-  <div class="media m-top2">
-    <img src="assets/projects/the-studio.jpg" alt="" style="object-position:50% 35%">
-    <img src="assets/work/the-studio-e01.jpg" alt="">
-    <img src="assets/img/kai-deck.jpg" alt="" style="object-position:50% 30%">
+  <div class="media m-outs">
+    <figure><img src="assets/work/studio/e01-2.jpg" alt=""><figcaption>E01 · 00:08</figcaption></figure>
+    <figure><img src="assets/work/studio/e01-3.jpg" alt=""><figcaption>E01 · 00:14</figcaption></figure>
+    <figure><img src="assets/work/studio/e02-1.jpg" alt=""><figcaption>E02 · 00:04</figcaption></figure>
+    <figure><img src="assets/work/studio/e02-3.jpg" alt=""><figcaption>E02 · 00:19</figcaption></figure>
+    <figure><img src="assets/work/studio/e04-2.jpg" alt=""><figcaption>E04 · 00:12</figcaption></figure>
+    <figure><img src="assets/work/studio/e01-8.jpg" alt=""><figcaption>E01 · 00:40</figcaption></figure>
+    <figure><img src="assets/work/studio/e04-4.jpg" alt=""><figcaption>E04 · 00:27</figcaption></figure>
+    <figure><img src="assets/work/studio/e02-6.jpg" alt=""><figcaption>E02 · 00:41</figcaption></figure>
+    <figure><img src="assets/work/studio/e02-8.jpg" alt=""><figcaption>E02 · 00:55</figcaption></figure>
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/the-studio"><span>▶ Watch the series</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>06</span></div>
 </section>
 
@@ -255,22 +305,24 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">07 · Spec campaign</span>
+    <span class="fmt">Vertical film · :10 · 9:16 + 6 stills</span>
     <h2 class="display">Asics</h2>
     <p class="desc">The Superblast 3, starring KIA: one vertical film and six campaign stills.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Superblast 3</dd></div>
-      <div><dt>Type</dt><dd>Spec campaign · vertical film + 6 stills</dd></div>
+      <div><dt>Type</dt><dd>Spec campaign · AI production</dd></div>
       <div><dt>Brand</dt><dd>ASICS (spec) · ft. KIA</dd></div>
       <div><dt>My role</dt><dd>Designer</dd></div>
-      <div><dt>Running time</dt><dd>:10 · 9:16</dd></div>
+      <div><dt>Running time</dt><dd>:10</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/asics">kalenhayman.com/asics →</a>
+    <a class="cta" href="https://www.kalenhayman.com/asics"><b>Watch the film ▶</b><span>kalenhayman.com/asics</span></a>
   </div>
   <div class="media m-big2">
     <img src="assets/img/asics-cover.jpg" alt="">
     <img src="assets/projects/asics.jpg" alt="">
     <img src="assets/projects/kia-campaigns.jpg" alt="" style="object-position:0% 50%">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/asics"><span>▶ Watch the film</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>07</span></div>
 </section>
 
@@ -278,20 +330,23 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">08 · Spec campaign</span>
+    <span class="fmt">Vertical film · :25 · 9:16 + stills</span>
     <h2 class="display">Vancouver Rise FC</h2>
     <p class="desc">Canada’s new pro women’s league, and Vancouver as a founding club. A vertical-first spec campaign starring RAVEN.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Vancouver Rise FC</dd></div>
-      <div><dt>Type</dt><dd>Spec campaign · vertical film + stills</dd></div>
+      <div><dt>Type</dt><dd>Spec campaign · AI production</dd></div>
       <div><dt>Brand</dt><dd>Vancouver Rise FC (spec) · ft. RAVEN</dd></div>
       <div><dt>My role</dt><dd>Designer</dd></div>
+      <div><dt>Running time</dt><dd>:25</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/work">kalenhayman.com/work →</a>
+    <a class="cta" href="https://www.kalenhayman.com/work"><b>Watch the film ▶</b><span>kalenhayman.com/work</span></a>
   </div>
   <div class="media m-vert one">
     <img src="assets/work/raven-rise-film.jpg" alt="">
     <img src="assets/projects/raven-rise.jpg" alt="" style="object-position:50% 40%">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/work"><span>▶ Watch the film</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>08</span></div>
 </section>
 
@@ -299,20 +354,23 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">09 · Spec ad</span>
+    <span class="fmt">Vertical ad · :08 · 9:16</span>
     <h2 class="display">Oura</h2>
     <p class="desc">A vertical spec ad for the Oura ring, starring KIA.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Oura</dd></div>
-      <div><dt>Type</dt><dd>Spec ad · vertical film</dd></div>
+      <div><dt>Type</dt><dd>Spec ad · AI production</dd></div>
       <div><dt>Brand</dt><dd>Oura (spec) · ft. KIA</dd></div>
       <div><dt>My role</dt><dd>Designer</dd></div>
+      <div><dt>Running time</dt><dd>:08</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/work">kalenhayman.com/work →</a>
+    <a class="cta" href="https://www.kalenhayman.com/work"><b>Watch the ad ▶</b><span>kalenhayman.com/work</span></a>
   </div>
   <div class="media m-vert one">
     <img src="assets/work/kia-oura.jpg" alt="">
     <img src="assets/projects/kia-oura.jpg" alt="" style="object-position:50% 40%">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/work"><span>▶ Watch the ad</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>09</span></div>
 </section>
 
@@ -320,6 +378,7 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">10 · Editorial · Branding</span>
+    <span class="fmt">Editorial · brand guide Vol. 01</span>
     <h2 class="display">Raven Red</h2>
     <p class="desc">A recording artist and the battle cry of women’s sport. A mark in Cree syllabics, burgundy as the warpaint.</p>
     <dl class="card">
@@ -328,13 +387,14 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
       <div><dt>Brand / Client</dt><dd>RAVEN · original AI artist</dd></div>
       <div><dt>My role</dt><dd>Designer · editorial, identity</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/raven-red">kalenhayman.com/raven-red →</a>
+    <a class="cta" href="https://www.kalenhayman.com/raven-red"><b>See the case study ▶</b><span>kalenhayman.com/raven-red</span></a>
   </div>
   <div class="media m-page">
     <img src="assets/raven-editorial/raven-06.jpg" alt="">
-    <img class="fit" src="assets/img/raven-bk-1.jpg" alt="">
-    <img class="fit" src="assets/img/raven-bk-4.jpg" alt="">
+    <img src="assets/img/raven-bk-1.jpg" alt="" class="fit">
+    <img src="assets/img/raven-bk-4.jpg" alt="" class="fit">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/raven-red"><span>View the case study →</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>10</span></div>
 </section>
 
@@ -342,21 +402,23 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">11 · Editorial · Branding</span>
+    <span class="fmt">Editorial · 8 pp + brand guide · 5 pp</span>
     <h2 class="display">KIA</h2>
-    <p class="desc">An eight-page editorial introduction in her own words, and the brand guide for a digital coach in health, wellness and fitness.</p>
+    <p class="desc">An editorial introduction in her own words, and the brand guide for a digital coach in health, wellness and fitness.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Avatar Editorial No. 01 · Brand guide</dd></div>
       <div><dt>Type</dt><dd>Editorial + brand identity system</dd></div>
       <div><dt>Brand / Client</dt><dd>KIA · original AI coach</dd></div>
       <div><dt>My role</dt><dd>Designer · editorial, identity</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/kia-editorial">kalenhayman.com/kia-editorial →</a>
+    <a class="cta" href="https://www.kalenhayman.com/kia-editorial"><b>Read the editorial ▶</b><span>kalenhayman.com/kia-editorial</span></a>
   </div>
   <div class="media m-page">
     <img src="assets/kia-editorial/kia-01.jpg" alt="">
-    <img class="fit" src="assets/kia-brand-guide/kia-bg-02.jpg" alt="">
-    <img class="fit" src="assets/kia-brand-guide/kia-bg-04.jpg" alt="">
+    <img src="assets/kia-brand-guide/kia-bg-02.jpg" alt="" class="fit">
+    <img src="assets/kia-brand-guide/kia-bg-04.jpg" alt="" class="fit">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/kia-editorial"><span>View the case study →</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>11</span></div>
 </section>
 
@@ -364,6 +426,7 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 <section class="slide">
   <div class="txt">
     <span class="mono num tag">12 · Editorial · Branding</span>
+    <span class="fmt">Editorial · 6 pp + brand kit · 5 pp</span>
     <h2 class="display">The Globalist</h2>
     <p class="desc">A humanitarian statesman. Ex-soldier, UN spokesperson, foundation builder.</p>
     <dl class="card">
@@ -372,104 +435,93 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
       <div><dt>Brand / Client</dt><dd>GLOBALIST · original AI talent</dd></div>
       <div><dt>My role</dt><dd>Designer · editorial, identity</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/the-globalist">kalenhayman.com/the-globalist →</a>
+    <a class="cta" href="https://www.kalenhayman.com/the-globalist"><b>See the case study ▶</b><span>kalenhayman.com/the-globalist</span></a>
   </div>
   <div class="media m-page">
     <img src="assets/globalist-editorial/globalist-01.jpg" alt="">
     <img src="assets/img/globalist-p03.jpg" alt="">
-    <img class="fit" src="assets/globalist-brand-kit/gbk-04.jpg" alt="">
+    <img src="assets/globalist-brand-kit/gbk-04.jpg" alt="" class="fit">
   </div>
+  <a class="hit" href="https://www.kalenhayman.com/the-globalist"><span>View the case study →</span></a>
   <div class="foot mono"><span>Kalen Hayman</span><span>12</span></div>
 </section>
 
-<!-- 13 · Danny × Air Jordan + AVA brand guide -->
-<section class="slide">
-  <div class="txt">
-    <span class="mono num tag">13 · Spec · Branding</span>
-    <h2 class="display">Danny × Air Jordan</h2>
-    <p class="desc">DANNY holds a seasonal look across lookbook, product and paid. Alongside, the AVA brand guide: built once, deployed everywhere.</p>
-    <dl class="card">
-      <div><dt>Project</dt><dd>Danny × Air Jordan · AVA brand guide</dd></div>
-      <div><dt>Type</dt><dd>Spec campaign stills · brand guide</dd></div>
-      <div><dt>Brand / Client</dt><dd>Air Jordan (spec) · AVA Design Studio</dd></div>
-      <div><dt>My role</dt><dd>Designer</dd></div>
-    </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/brand-guide">kalenhayman.com/brand-guide →</a>
-  </div>
-  <div class="media m-one" style="grid-template-rows:1.3fr 1fr">
-    <img src="assets/projects/danny-air-jordan.jpg" alt="" style="object-position:50% 25%">
-    <img src="assets/projects/ava-brand-guide.jpg" alt="">
-  </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>13</span></div>
-</section>
-
-<!-- 14 · CAST -->
+<!-- 13 · CAST -->
 <section class="slide dark">
   <div class="head">
     <div>
-      <span class="mono tag" style="color:#8d8d8a">14 · Casting</span>
-      <h2 class="display" style="margin-top:26px">Cast</h2>
+      <span class="mono tag" style="color:#8d8d8a">13 · Casting</span>
+      <span class="fmt" style="display:block">Original model avatars · by design</span>
+      <h2 class="display" style="margin-top:20px">Cast</h2>
+      <a class="cta" href="https://www.kalenhayman.com/work?view=Casting" style="width:max-content;margin-top:28px"><b>Meet the cast ▶</b><span>kalenhayman.com/work</span></a>
     </div>
-    <dl class="card">
-      <div><dt>Project</dt><dd>CAST · original AI talent</dd></div>
-      <div><dt>Type</dt><dd>Character design &amp; casting roster</dd></div>
-      <div><dt>Brand / Client</dt><dd>Owned IP · AVA Design Studio</dd></div>
-      <div><dt>My role</dt><dd>Creator · cast across campaigns, editorial, film</dd></div>
-    </dl>
+    <div style="width:680px">
+      <p style="margin:0 0 22px;font-size:25px;line-height:1.4;font-weight:600">My roster of original, custom AI model avatars. Every face is designed by me: not stock, not real people. Built once, then cast across campaigns, editorial and film.</p>
+      <dl class="card">
+        <div><dt>Project</dt><dd>CAST · original custom model avatars</dd></div>
+        <div><dt>Type</dt><dd>Avatar character design &amp; casting roster</dd></div>
+        <div><dt>Brand / Client</dt><dd>Owned IP · AVA Design Studio</dd></div>
+        <div><dt>My role</dt><dd>Creator · designed every avatar</dd></div>
+      </dl>
+    </div>
   </div>
-  <div class="wide faces" style="top:340px">
+  <div class="wide faces" style="top:520px">
     <figure><img src="assets/projects/face-kia.jpg" alt=""><figcaption style="color:#000">KIA · Athletes &amp; sport</figcaption></figure>
     <figure><img src="assets/projects/face-raven.jpg" alt=""><figcaption style="color:#000">Raven · Music</figcaption></figure>
     <figure><img src="assets/projects/face-globalist.jpg" alt=""><figcaption style="color:#000">Globalist · Humanitarian</figcaption></figure>
     <figure><img src="assets/projects/face-danny.jpg" alt=""><figcaption style="color:#000">Danny · Men’s fashion</figcaption></figure>
     <figure><img src="assets/projects/face-laura.jpg" alt=""><figcaption style="color:#000">Laura · Luxury</figcaption></figure>
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>14</span></div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>13</span></div>
 </section>
 
-<!-- 15 · Oshi Nori -->
+<!-- 14 · Oshi Nori -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">15 · Website</span>
+    <span class="mono num tag">14 · Website</span>
+    <span class="fmt">Website · desktop + mobile</span>
     <h2 class="display">Oshi Nori</h2>
     <p class="desc">A concept site for a Vancouver sushi restaurant. Dark, warm and built for the evening.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Oshi Nori</dd></div>
-      <div><dt>Type</dt><dd>Concept website · desktop + mobile</dd></div>
+      <div><dt>Type</dt><dd>Concept website · UI design</dd></div>
       <div><dt>Brand / Client</dt><dd>Oshi Nori, Vancouver (concept)</dd></div>
       <div><dt>My role</dt><dd>Web designer</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/oshi-nori">kalenhayman.com/oshi-nori →</a>
+    <a class="cta" href="https://www.kalenhayman.com/oshi-nori"><b>Visit the case study ▶</b><span>kalenhayman.com/oshi-nori</span></a>
   </div>
   <div class="media m-site">
     <div class="r1"><img src="assets/web/oshi-nori/d-00.jpg" alt=""><img src="assets/web/oshi-nori/m-02.jpg" alt=""><img src="assets/web/oshi-nori/m-03.jpg" alt=""></div>
     <div class="r2"><img src="assets/web/oshi-nori/d-04.jpg" alt=""><img src="assets/web/oshi-nori/d-01.jpg" alt=""></div>
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>15</span></div>
+  <a class="hit" href="https://www.kalenhayman.com/oshi-nori"><span>View the site →</span></a>
+  <div class="foot mono"><span>Kalen Hayman</span><span>14</span></div>
 </section>
 
-<!-- 16 · Craffles -->
+<!-- 15 · Craffles -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">16 · Website</span>
+    <span class="mono num tag">15 · Website</span>
+    <span class="fmt">Website · desktop + mobile</span>
     <h2 class="display">Craffles</h2>
     <p class="desc">A concept site for a Yaletown brunch spot, with a menu built for ordering on a phone.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Craffles</dd></div>
-      <div><dt>Type</dt><dd>Concept website · desktop + mobile</dd></div>
+      <div><dt>Type</dt><dd>Concept website · UI design</dd></div>
       <div><dt>Brand / Client</dt><dd>Craffles, Vancouver (concept)</dd></div>
       <div><dt>My role</dt><dd>Web designer</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/craffles">kalenhayman.com/craffles →</a>
+    <a class="cta" href="https://www.kalenhayman.com/craffles"><b>Visit the case study ▶</b><span>kalenhayman.com/craffles</span></a>
   </div>
   <div class="media m-site">
     <div class="r1"><img src="assets/web/craffles/d-00.jpg" alt=""><img src="assets/web/craffles/m-02.jpg" alt=""><img src="assets/web/craffles/m-03.jpg" alt=""></div>
     <div class="r2"><img src="assets/web/craffles/d-02.jpg" alt=""><img src="assets/web/craffles/d-03.jpg" alt=""></div>
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>16</span></div>
+  <a class="hit" href="https://www.kalenhayman.com/craffles"><span>View the site →</span></a>
+  <div class="foot mono"><span>Kalen Hayman</span><span>15</span></div>
 </section>
 
-<!-- 17 · Close -->
+<!-- 16 · Close -->
 <section class="slide close dark">
   <div class="in">
     <span class="mono tag">Let’s make something</span>
@@ -480,7 +532,7 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
       <a href="https://www.kalenhayman.com/start-intake">Start the intake →</a>
     </div>
   </div>
-  <div class="foot mono"><span>Kalen Hayman · Vancouver · Worldwide</span><span>17</span></div>
+  <div class="foot mono"><span>Kalen Hayman · Vancouver · Worldwide</span><span>16</span></div>
 </section>
 
 <script>
