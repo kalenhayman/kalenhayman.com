@@ -122,12 +122,19 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
 
 .media img.fit { object-fit: contain; background: var(--soft); }
 .faces { grid-template-columns: repeat(5, 1fr); }
-.verts { align-content: end; }
-.verts img { height: auto; aspect-ratio: 9 / 16; }
+.m-lucky { grid-template-columns: 1fr 504px; grid-template-rows: repeat(3, 1fr); }
+.m-lucky > :nth-child(2) { grid-column: 2; grid-row: 1 / span 3; }
+.m-vert { grid-template-columns: 500px 1fr; grid-template-rows: 1fr 1fr; }
+.m-vert > :first-child { grid-row: 1 / span 2; }
+.m-vert.one > :nth-child(2) { grid-row: 1 / span 2; }
+.m-site { display: flex; flex-direction: column; justify-content: flex-end; }
+.m-site .r1, .m-site .r2 { display: grid; gap: 16px; }
+.m-site .r1 { grid-template-columns: 1.6fr .587fr .587fr; }
+.m-site .r2 { grid-template-columns: 1fr 1fr; }
+.m-site img { height: auto; }
 </style>
 </head>
 <body>
-
 <!-- 01 · Cover -->
 <section class="slide cover dark">
   <img class="bg" src="assets/projects/virtual-affair.jpg" alt="" style="object-position:70% 40%">
@@ -153,24 +160,26 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
   <div class="foot mono"><span>Kalen Hayman</span><span>02</span></div>
 </section>
 
-<!-- 03 · The Studio -->
+<!-- 03 · Lucky Energy -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">03 · Series</span>
-    <h2 class="display">The Studio</h2>
-    <p class="desc">A micro-drama satire about avatars running the ad world. Every episode cut landscape and vertical.</p>
+    <span class="mono num tag">03 · Commercial</span>
+    <h2 class="display">Lucky Energy</h2>
+    <p class="desc">A GTA-inspired concept ad, from a 27-frame storyboard to the final :30 and a vertical billboard. Cast, locations and score designed in-house.</p>
     <dl class="card">
-      <div><dt>Project</dt><dd>The Studio · Season 01, six episodes</dd></div>
-      <div><dt>Type</dt><dd>Micro-drama web series · 16:9 + 9:16</dd></div>
-      <div><dt>Brand / Client</dt><dd>Original series · AVA Design Studio</dd></div>
-      <div><dt>My role</dt><dd>Writer &amp; director</dd></div>
+      <div><dt>Project</dt><dd>Lucky Energy · OG Luck</dd></div>
+      <div><dt>Type</dt><dd>Concept commercial · AI · vertical billboard</dd></div>
+      <div><dt>Brand / Agency</dt><dd>Lucky Energy · Sequel · AVA Design</dd></div>
+      <div><dt>My role</dt><dd>Designer · storyboard, cast, locations, final cut</dd></div>
+      <div><dt>Running time</dt><dd>:30</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/the-studio">kalenhayman.com/the-studio →</a>
+    <a class="mono link" href="https://www.kalenhayman.com/lucky">kalenhayman.com/lucky →</a>
   </div>
-  <div class="media m-top2">
-    <img src="assets/projects/the-studio.jpg" alt="" style="object-position:50% 35%">
-    <img src="assets/work/the-studio-e01.jpg" alt="">
-    <img src="assets/img/kai-deck.jpg" alt="" style="object-position:50% 30%">
+  <div class="media m-lucky">
+    <img src="assets/lucky/final/cut-05.jpg" alt="" style="object-position:50% 40%">
+    <img src="assets/lucky/billboard.jpg" alt="">
+    <img src="assets/lucky/final/cut-19.jpg" alt="">
+    <img src="assets/lucky/final/cut-01.jpg" alt="">
   </div>
   <div class="foot mono"><span>Kalen Hayman</span><span>03</span></div>
 </section>
@@ -220,28 +229,24 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
   <div class="foot mono"><span>Kalen Hayman</span><span>05</span></div>
 </section>
 
-<!-- 06 · Lucky Energy -->
+<!-- 06 · The Studio -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">06 · Commercial</span>
-    <h2 class="display">Lucky Energy</h2>
-    <p class="desc">A GTA-inspired concept ad. A 27-frame storyboard, cast, locations and score, designed in-house.</p>
+    <span class="mono num tag">06 · Series</span>
+    <h2 class="display">The Studio</h2>
+    <p class="desc">A micro-drama satire about avatars running the ad world. Every episode cut landscape and vertical.</p>
     <dl class="card">
-      <div><dt>Project</dt><dd>Lucky Energy · OG Luck</dd></div>
-      <div><dt>Type</dt><dd>Concept commercial · AI</dd></div>
-      <div><dt>Brand / Agency</dt><dd>Lucky Energy · Sequel · AVA Design</dd></div>
-      <div><dt>My role</dt><dd>Designer · storyboard, cast, locations</dd></div>
-      <div><dt>Running time</dt><dd>:30</dd></div>
+      <div><dt>Project</dt><dd>The Studio · Season 01, six episodes</dd></div>
+      <div><dt>Type</dt><dd>Micro-drama web series · 16:9 + 9:16</dd></div>
+      <div><dt>Brand / Client</dt><dd>Original series · AVA Design Studio</dd></div>
+      <div><dt>My role</dt><dd>Writer &amp; director</dd></div>
     </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/lucky">kalenhayman.com/lucky →</a>
+    <a class="mono link" href="https://www.kalenhayman.com/the-studio">kalenhayman.com/the-studio →</a>
   </div>
-  <div class="media m-frames">
-    <img src="assets/lucky/frames/06.jpg" alt="">
-    <img src="assets/lucky/frames/13.jpg" alt="">
-    <img src="assets/lucky/frames/09.jpg" alt="">
-    <img src="assets/lucky/frames/16.jpg" alt="">
-    <img src="assets/lucky/frames/15.jpg" alt="">
-    <img src="assets/lucky/frames/19.jpg" alt="">
+  <div class="media m-top2">
+    <img src="assets/projects/the-studio.jpg" alt="" style="object-position:50% 35%">
+    <img src="assets/work/the-studio-e01.jpg" alt="">
+    <img src="assets/img/kai-deck.jpg" alt="" style="object-position:50% 30%">
   </div>
   <div class="foot mono"><span>Kalen Hayman</span><span>06</span></div>
 </section>
@@ -269,17 +274,33 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
   <div class="foot mono"><span>Kalen Hayman</span><span>07</span></div>
 </section>
 
-<!-- 08 · Spec films: Vancouver Rise FC + Oura -->
+<!-- 08 · Vancouver Rise FC -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">08 · Spec films</span>
-    <h2 class="display">Rise FC &amp; Oura</h2>
+    <span class="mono num tag">08 · Spec campaign</span>
+    <h2 class="display">Vancouver Rise FC</h2>
+    <p class="desc">Canada’s new pro women’s league, and Vancouver as a founding club. A vertical-first spec campaign starring RAVEN.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Vancouver Rise FC</dd></div>
       <div><dt>Type</dt><dd>Spec campaign · vertical film + stills</dd></div>
       <div><dt>Brand</dt><dd>Vancouver Rise FC (spec) · ft. RAVEN</dd></div>
       <div><dt>My role</dt><dd>Designer</dd></div>
     </dl>
+    <a class="mono link" href="https://www.kalenhayman.com/work">kalenhayman.com/work →</a>
+  </div>
+  <div class="media m-vert one">
+    <img src="assets/work/raven-rise-film.jpg" alt="">
+    <img src="assets/projects/raven-rise.jpg" alt="" style="object-position:50% 40%">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>08</span></div>
+</section>
+
+<!-- 09 · Oura -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">09 · Spec ad</span>
+    <h2 class="display">Oura</h2>
+    <p class="desc">A vertical spec ad for the Oura ring, starring KIA.</p>
     <dl class="card">
       <div><dt>Project</dt><dd>Oura</dd></div>
       <div><dt>Type</dt><dd>Spec ad · vertical film</dd></div>
@@ -288,18 +309,17 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
     </dl>
     <a class="mono link" href="https://www.kalenhayman.com/work">kalenhayman.com/work →</a>
   </div>
-  <div class="media m-three verts">
-    <img src="assets/work/raven-rise-film.jpg" alt="">
-    <img src="assets/img/raven-rise-cover.jpg" alt="">
+  <div class="media m-vert one">
     <img src="assets/work/kia-oura.jpg" alt="">
+    <img src="assets/projects/kia-oura.jpg" alt="" style="object-position:50% 40%">
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>08</span></div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>09</span></div>
 </section>
 
-<!-- 09 · Raven Red -->
+<!-- 10 · Raven Red -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">09 · Editorial · Branding</span>
+    <span class="mono num tag">10 · Editorial · Branding</span>
     <h2 class="display">Raven Red</h2>
     <p class="desc">A recording artist and the battle cry of women’s sport. A mark in Cree syllabics, burgundy as the warpaint.</p>
     <dl class="card">
@@ -315,13 +335,13 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
     <img class="fit" src="assets/img/raven-bk-1.jpg" alt="">
     <img class="fit" src="assets/img/raven-bk-4.jpg" alt="">
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>09</span></div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>10</span></div>
 </section>
 
-<!-- 10 · KIA -->
+<!-- 11 · KIA -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">10 · Editorial · Branding</span>
+    <span class="mono num tag">11 · Editorial · Branding</span>
     <h2 class="display">KIA</h2>
     <p class="desc">An eight-page editorial introduction in her own words, and the brand guide for a digital coach in health, wellness and fitness.</p>
     <dl class="card">
@@ -337,13 +357,13 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
     <img class="fit" src="assets/kia-brand-guide/kia-bg-02.jpg" alt="">
     <img class="fit" src="assets/kia-brand-guide/kia-bg-04.jpg" alt="">
   </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>10</span></div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>11</span></div>
 </section>
 
-<!-- 11 · The Globalist -->
+<!-- 12 · The Globalist -->
 <section class="slide">
   <div class="txt">
-    <span class="mono num tag">11 · Editorial · Branding</span>
+    <span class="mono num tag">12 · Editorial · Branding</span>
     <h2 class="display">The Globalist</h2>
     <p class="desc">A humanitarian statesman. Ex-soldier, UN spokesperson, foundation builder.</p>
     <dl class="card">
@@ -358,28 +378,6 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
     <img src="assets/globalist-editorial/globalist-01.jpg" alt="">
     <img src="assets/img/globalist-p03.jpg" alt="">
     <img class="fit" src="assets/globalist-brand-kit/gbk-04.jpg" alt="">
-  </div>
-  <div class="foot mono"><span>Kalen Hayman</span><span>11</span></div>
-</section>
-
-<!-- 12 · The Virtual Affair -->
-<section class="slide">
-  <div class="txt">
-    <span class="mono num tag">12 · Campaign</span>
-    <h2 class="display">The Virtual Affair</h2>
-    <p class="desc">A casting campaign with DANNY and LAURA: one couple, held consistent across locations, light and wardrobe.</p>
-    <dl class="card">
-      <div><dt>Project</dt><dd>The Virtual Affair ft. Danny &amp; Laura</dd></div>
-      <div><dt>Type</dt><dd>Campaign images &amp; film</dd></div>
-      <div><dt>Brand / Client</dt><dd>Original cast · AVA Design Studio</dd></div>
-      <div><dt>My role</dt><dd>Campaign images &amp; film</dd></div>
-    </dl>
-    <a class="mono link" href="https://www.kalenhayman.com/the-virtual-affair">kalenhayman.com/the-virtual-affair →</a>
-  </div>
-  <div class="media m-big2">
-    <img src="assets/img/vf-01.jpg" alt="">
-    <img src="assets/img/vf-06.jpg" alt="" style="object-position:50% 30%">
-    <img src="assets/img/vf-03.jpg" alt="" style="object-position:50% 30%">
   </div>
   <div class="foot mono"><span>Kalen Hayman</span><span>12</span></div>
 </section>
@@ -429,30 +427,49 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
   <div class="foot mono"><span>Kalen Hayman</span><span>14</span></div>
 </section>
 
-<!-- 15 · Sites -->
+<!-- 15 · Oshi Nori -->
 <section class="slide">
-  <div class="head">
-    <div>
-      <span class="mono tag" style="color:var(--sand)">15 · Websites</span>
-      <h2 class="display" style="margin-top:26px">Oshi Nori · Craffles</h2>
-    </div>
+  <div class="txt">
+    <span class="mono num tag">15 · Website</span>
+    <h2 class="display">Oshi Nori</h2>
+    <p class="desc">A concept site for a Vancouver sushi restaurant. Dark, warm and built for the evening.</p>
     <dl class="card">
-      <div><dt>Project</dt><dd>Oshi Nori · Craffles</dd></div>
-      <div><dt>Type</dt><dd>Concept websites · desktop + mobile</dd></div>
-      <div><dt>Brand / Client</dt><dd>Vancouver restaurants (concept)</dd></div>
+      <div><dt>Project</dt><dd>Oshi Nori</dd></div>
+      <div><dt>Type</dt><dd>Concept website · desktop + mobile</dd></div>
+      <div><dt>Brand / Client</dt><dd>Oshi Nori, Vancouver (concept)</dd></div>
       <div><dt>My role</dt><dd>Web designer</dd></div>
     </dl>
+    <a class="mono link" href="https://www.kalenhayman.com/oshi-nori">kalenhayman.com/oshi-nori →</a>
   </div>
-  <div class="wide sites" style="top:340px">
-    <figure class="d"><img src="assets/web/oshi-nori/d-00.jpg" alt=""><figcaption>Oshi Nori · Desktop</figcaption></figure>
-    <figure class="m"><img src="assets/web/oshi-nori/m-02.jpg" alt=""></figure>
-    <figure class="d"><img src="assets/web/craffles/d-01.jpg" alt=""><figcaption>Craffles · Desktop</figcaption></figure>
-    <figure class="m"><img src="assets/web/craffles/m-00.jpg" alt=""></figure>
+  <div class="media m-site">
+    <div class="r1"><img src="assets/web/oshi-nori/d-00.jpg" alt=""><img src="assets/web/oshi-nori/m-02.jpg" alt=""><img src="assets/web/oshi-nori/m-03.jpg" alt=""></div>
+    <div class="r2"><img src="assets/web/oshi-nori/d-04.jpg" alt=""><img src="assets/web/oshi-nori/d-01.jpg" alt=""></div>
   </div>
   <div class="foot mono"><span>Kalen Hayman</span><span>15</span></div>
 </section>
 
-<!-- 16 · Close -->
+<!-- 16 · Craffles -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">16 · Website</span>
+    <h2 class="display">Craffles</h2>
+    <p class="desc">A concept site for a Yaletown brunch spot, with a menu built for ordering on a phone.</p>
+    <dl class="card">
+      <div><dt>Project</dt><dd>Craffles</dd></div>
+      <div><dt>Type</dt><dd>Concept website · desktop + mobile</dd></div>
+      <div><dt>Brand / Client</dt><dd>Craffles, Vancouver (concept)</dd></div>
+      <div><dt>My role</dt><dd>Web designer</dd></div>
+    </dl>
+    <a class="mono link" href="https://www.kalenhayman.com/craffles">kalenhayman.com/craffles →</a>
+  </div>
+  <div class="media m-site">
+    <div class="r1"><img src="assets/web/craffles/d-00.jpg" alt=""><img src="assets/web/craffles/m-02.jpg" alt=""><img src="assets/web/craffles/m-03.jpg" alt=""></div>
+    <div class="r2"><img src="assets/web/craffles/d-02.jpg" alt=""><img src="assets/web/craffles/d-03.jpg" alt=""></div>
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>16</span></div>
+</section>
+
+<!-- 17 · Close -->
 <section class="slide close dark">
   <div class="in">
     <span class="mono tag">Let’s make something</span>
@@ -463,7 +480,7 @@ figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); p
       <a href="https://www.kalenhayman.com/start-intake">Start the intake →</a>
     </div>
   </div>
-  <div class="foot mono"><span>Kalen Hayman · Vancouver · Worldwide</span><span>16</span></div>
+  <div class="foot mono"><span>Kalen Hayman · Vancouver · Worldwide</span><span>17</span></div>
 </section>
 
 <script>
