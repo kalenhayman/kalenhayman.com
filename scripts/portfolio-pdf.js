@@ -1,11 +1,14 @@
 /* Renders portfolio-deck.html to assets/docs/kalen-hayman-portfolio.pdf (16:9, one slide per page).
    Run from the repo root:  node scripts/portfolio-pdf.js
-   Needs Playwright with Chromium, and internet for the Google Fonts. */
+   Needs Playwright with Chromium, and internet for the Google Fonts.
+   Each photo is resampled to about the size it shows at and re-encoded as JPEG before printing,
+   which keeps the PDF small enough to email (target: under 2 MB). Tune with PDF_SCALE / PDF_QUALITY. */
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/docs/kalen-hayman-portfolio.pdf');
+const SCALE = +(process.env.PDF_SCALE || 1.1), QUALITY = +(process.env.PDF_QUALITY || 0.62), LIMIT = 2 * 1048576;
 const TYPES = { '.html': 'text/html', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.js': 'text/javascript', '.css': 'text/css' };
 
 const server = http.createServer((req, res) => {
@@ -26,8 +29,25 @@ server.listen(0, async () => {
     await page.evaluate(() => document.fonts.ready);
     const broken = await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')));
     if (broken.length || missing.length) { console.error('Missing:', broken, missing); process.exitCode = 1; }
+    /* shrink every image to ~its on-page size, as JPEG */
+    await page.evaluate(async ({ k, q }) => {
+      for (const img of [...document.images]) {
+        if (!img.naturalWidth) continue;
+        const r = img.getBoundingClientRect();
+        const s = Math.min(1, Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight) * k);
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        img.src = c.toDataURL('image/jpeg', q);
+        await img.decode();
+      }
+    }, { k: SCALE, q: QUALITY });
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     await page.pdf({ path: OUT, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
-    console.log('Wrote', path.relative(ROOT, OUT), (fs.statSync(OUT).size / 1048576).toFixed(1) + ' MB');
+    const size = fs.statSync(OUT).size;
+    console.log('Wrote', path.relative(ROOT, OUT), (size / 1048576).toFixed(2) + ' MB');
+    if (size > LIMIT) { console.error('Over 2 MB: lower PDF_SCALE or PDF_QUALITY'); process.exitCode = 1; }
   } finally { await browser.close(); server.close(); }
 });
