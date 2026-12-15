@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalen Hayman — Portfolio</title>
+<!-- Landscape portfolio deck (16:9). Source for assets/docs/kalen-hayman-portfolio.pdf:
+     regenerate with `node scripts/portfolio-pdf.js`. Not linked from the site, not indexed. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root {
+  --ink: #000; --paper: #fff; --neon: #D8FE00; --sand: #6E6E6B; --line: #DADAD7; --soft: #F2F2F0;
+  --display: 'Anton', 'Arial Narrow', sans-serif;
+  --body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1b1b1b; }
+body { font-family: var(--body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- one slide = one 1920×1080 page ---------- */
+.slide {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--paper); margin: 0 auto 40px; page-break-after: always; break-after: page;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+@media print { html, body { background: none; } .slide { margin: 0; } }
+
+.mono { font-family: var(--mono); font-weight: 500; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; line-height: .9; margin: 0; }
+.tag { display: inline-flex; align-items: center; gap: 14px; }
+.tag::before { content: ""; width: 34px; height: 11px; background: var(--neon); transform: skewX(-14deg); }
+.dark { background: var(--ink); color: var(--paper); }
+
+/* running footer */
+.foot { position: absolute; left: 80px; right: 80px; bottom: 44px; display: flex; justify-content: space-between; color: var(--sand); font-size: 13px; }
+.dark .foot { color: #8d8d8a; }
+
+/* ---------- project slide: text left, pictures right ---------- */
+.txt { position: absolute; left: 80px; top: 80px; width: 520px; bottom: 110px; display: flex; flex-direction: column; }
+.txt .num { color: var(--sand); }
+.txt h2 { font-size: 104px; margin-top: 30px; }
+.txt .kind { margin-top: 26px; }
+.txt p.desc { font-size: 24px; line-height: 1.42; margin: 30px 0 0; max-width: 30ch; }
+.txt .link { margin-top: auto; display: inline-flex; gap: 12px; align-items: center; font-size: 15px; padding-top: 16px; border-top: 2px solid var(--ink); width: max-content; }
+.media { position: absolute; left: 680px; right: 80px; top: 80px; bottom: 110px; display: grid; gap: 16px; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--soft); min-height: 0; }
+.m-one   { grid-template-columns: 1fr; }
+.m-two   { grid-template-columns: 1fr 1fr; }
+.m-three { grid-template-columns: repeat(3, 1fr); }
+.m-big2  { grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr 1fr; }
+.m-big2 > :first-child { grid-row: 1 / span 2; }
+.m-top2  { grid-template-columns: 1fr 1fr; grid-template-rows: 1.35fr 1fr; }
+.m-top2 > :first-child { grid-column: 1 / span 2; }
+.m-tall3 { grid-template-columns: 1fr 1fr 1.65fr; }
+.m-page  { grid-template-columns: 650px 1fr; grid-template-rows: 1fr 1fr; }
+.m-page > :first-child { grid-row: 1 / span 2; }
+.contain img { object-fit: contain; background: var(--soft); }
+figure { margin: 0; position: relative; min-height: 0; }
+figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 8px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+
+/* ---------- cover ---------- */
+.cover img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cover .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.55) 42%, rgba(0,0,0,0) 72%), linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 40%); }
+.cover .in { position: absolute; left: 96px; top: 96px; bottom: 96px; width: 980px; display: flex; flex-direction: column; color: var(--paper); }
+.cover h1 { font-size: 216px; margin-top: auto; }
+.cover .sub { font-size: 40px; line-height: 1.2; margin-top: 34px; font-weight: 500; }
+.cover .sub em { font-style: normal; background: var(--neon); color: var(--ink); padding: 0 10px; }
+.cover .row { display: flex; gap: 48px; margin-top: 56px; }
+
+/* ---------- intro ---------- */
+.intro .big { position: absolute; left: 80px; top: 150px; width: 1100px; font-size: 150px; }
+.intro .big span { display: block; }
+.intro .big .hl { background: var(--neon); padding: 0 14px; margin-left: -14px; width: max-content; }
+.intro .line { position: absolute; left: 80px; top: 640px; width: 1000px; font-size: 34px; line-height: 1.35; font-weight: 500; }
+.intro .line b { font-weight: 700; }
+.intro .side { position: absolute; left: 1300px; right: 80px; top: 150px; }
+.intro .side h3 { margin: 0 0 18px; color: var(--sand); }
+.intro .side ul { list-style: none; margin: 0 0 56px; padding: 0; font-size: 30px; line-height: 1.5; font-weight: 600; }
+.intro .clients { font-size: 22px; line-height: 1.6; color: #2b2b2b; }
+
+/* ---------- full-width slides (casting, sites) ---------- */
+.head { position: absolute; left: 80px; right: 80px; top: 80px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.head h2 { font-size: 104px; }
+.head .r { text-align: right; max-width: 640px; font-size: 22px; line-height: 1.45; }
+.wide { position: absolute; left: 80px; right: 80px; top: 300px; bottom: 110px; display: grid; gap: 16px; }
+.faces { grid-template-columns: repeat(5, 1fr); }
+.faces figure img { object-position: 50% 30%; }
+.sites { grid-template-columns: 1.6fr .587fr 1.6fr .587fr; align-items: center; }
+.sites figure.d { aspect-ratio: 1.6; }
+.sites figure.m { aspect-ratio: .587; }
+
+/* ---------- close ---------- */
+.close .in { position: absolute; left: 96px; right: 96px; top: 96px; bottom: 96px; display: flex; flex-direction: column; }
+.close h2 { font-size: 280px; margin-top: auto; }
+.close h2 span { color: var(--neon); }
+.close .row { display: flex; gap: 80px; margin-top: 60px; font-size: 40px; font-weight: 600; }
+.close .row a { border-bottom: 4px solid var(--neon); padding-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- 01 · Cover -->
+<section class="slide cover dark">
+  <img class="bg" src="assets/projects/the-studio.jpg" alt="">
+  <div class="shade"></div>
+  <div class="in">
+    <span class="mono tag">Portfolio · 2026</span>
+    <h1 class="display">Kalen<br>Hayman</h1>
+    <div class="sub">AI art director. I design <em>commercials, films, campaigns</em> and series.</div>
+    <div class="row mono"><span>Vancouver · Worldwide</span><a href="https://www.kalenhayman.com/">kalenhayman.com</a><a href="mailto:info@kalenhayman.com">info@kalenhayman.com</a></div>
+  </div>
+</section>
+
+<!-- 02 · Intro -->
+<section class="slide intro">
+  <h1 class="display big"><span>I’m Kalen.</span><span>I design, direct</span><span class="hl">and produce.</span></h1>
+  <p class="line">Tell a story, build characters, design worlds.<br><b>20 years. Vancouver. Working worldwide.</b></p>
+  <div class="side">
+    <h3 class="mono">What I make</h3>
+    <ul><li>Commercials</li><li>Films &amp; series</li><li>Campaigns &amp; stills</li><li>Branding &amp; editorial</li><li>Casting · Originals</li><li>Websites</li></ul>
+    <h3 class="mono">Selected clients</h3>
+    <p class="clients">Lucky Energy · Sequel · Kyle Kuzma · Aurora · Sony Music · Warner Music · Universal Music · Justin Bieber · MuchMusic · CBC · Cineplex · LCBO · Wrigley · Winners · Jim Beam · Red Bull · MSN · Tourism Toronto</p>
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>02</span></div>
+</section>
+
+<!-- 03 · The Studio -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">03 · Series</span>
+    <h2 class="display">The Studio</h2>
+    <span class="mono kind">Pilot web series · Written &amp; directed</span>
+    <p class="desc">A micro-drama satire about avatars running the ad world. Five episodes, landscape and vertical cuts.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/the-studio">kalenhayman.com/the-studio →</a>
+  </div>
+  <div class="media m-top2">
+    <img src="assets/projects/the-studio.jpg" alt="" style="object-position:50% 35%">
+    <img src="assets/work/the-studio-e01.jpg" alt="">
+    <img src="assets/og/the-studio-landscape.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>03</span></div>
+</section>
+
+<!-- 04 · Aurora × KUZ -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">04 · Brand film</span>
+    <h2 class="display">Aurora × KUZ</h2>
+    <span class="mono kind">Brand film · 2026</span>
+    <p class="desc">Aurora × Kyle Kuzma. Designed by Kalen Hayman.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/aurora">kalenhayman.com/aurora →</a>
+  </div>
+  <div class="media m-one">
+    <img src="assets/projects/aurora.jpg" alt="" style="object-position:60% 30%">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>04</span></div>
+</section>
+
+<!-- 05 · Dupixent -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">05 · Commercial</span>
+    <h2 class="display">Dupixent</h2>
+    <span class="mono kind">Animatic ads · It All Adds Up · Jeff</span>
+    <p class="desc">Two :60 animatic spots for DUPIXENT (dupilumab), with Paper Route. Frames, characters and locations designed in-house, on a 7-day rush.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/dupixent">kalenhayman.com/dupixent →</a>
+  </div>
+  <div class="media m-one" style="grid-template-rows:1fr 1fr">
+    <img src="assets/img/dupixent-cover.jpg" alt="">
+    <img src="assets/img/dupixent-jeff-cover.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>05</span></div>
+</section>
+
+<!-- 06 · Lucky Energy -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">06 · Commercial</span>
+    <h2 class="display">Lucky Energy</h2>
+    <span class="mono kind">Concept promo · Delivered</span>
+    <p class="desc">A GTA-inspired concept ad for Lucky Energy. 27-frame storyboard, cast, locations and score, designed in-house.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/lucky">kalenhayman.com/lucky →</a>
+  </div>
+  <div class="media m-big2">
+    <img src="assets/projects/lucky.jpg" alt="">
+    <img src="assets/lucky/poster-can.jpg" alt="">
+    <img src="assets/lucky/lucky-branding.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>06</span></div>
+</section>
+
+<!-- 07 · Asics -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">07 · Spec campaign</span>
+    <h2 class="display">Asics</h2>
+    <span class="mono kind">Superblast 3 · Video &amp; stills</span>
+    <p class="desc">A spec campaign for the ASICS Superblast 3 starring KIA: one vertical film and six campaign stills.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/asics">kalenhayman.com/asics →</a>
+  </div>
+  <div class="media m-big2">
+    <img src="assets/img/asics-cover.jpg" alt="">
+    <img src="assets/projects/asics.jpg" alt="">
+    <img src="assets/projects/kia-campaigns.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>07</span></div>
+</section>
+
+<!-- 08 · Spec films: Vancouver Rise FC + Oura -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">08 · Spec films</span>
+    <h2 class="display">Rise FC &amp; Oura</h2>
+    <span class="mono kind">Vertical spec ads</span>
+    <p class="desc">Vancouver Rise FC, a spec campaign in video and stills, and a spec ad for Oura, both vertical-first.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/work">kalenhayman.com/work →</a>
+  </div>
+  <div class="media m-tall3">
+    <img src="assets/img/raven-rise-cover.jpg" alt="">
+    <img src="assets/work/kia-oura.jpg" alt="">
+    <img src="assets/projects/raven-rise.jpg" alt="" style="object-position:40% 50%">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>08</span></div>
+</section>
+
+<!-- 09 · Raven Red -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">09 · Editorial · Branding</span>
+    <h2 class="display">Raven Red</h2>
+    <span class="mono kind">Editorial stills · Brand guide Vol. 01</span>
+    <p class="desc">Editorial stills and the brand guide for a recording artist and the battle cry of women’s sport. A mark in Cree syllabics, burgundy as the warpaint.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/raven-red">kalenhayman.com/raven-red →</a>
+  </div>
+  <div class="media m-top2">
+    <img src="assets/projects/raven-campaigns.jpg" alt="" style="object-position:50% 30%">
+    <img src="assets/projects/raven-brand-kit.jpg" alt="">
+    <img src="assets/img/raven-bk-3.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>09</span></div>
+</section>
+
+<!-- 10 · KIA -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">10 · Editorial · Branding</span>
+    <h2 class="display">KIA</h2>
+    <span class="mono kind">Avatar Editorial No.01 · Brand guide</span>
+    <p class="desc">An eight-page editorial introduction in her own words, and the brand guide for a digital coach in health, wellness and fitness.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/kia-editorial">kalenhayman.com/kia-editorial →</a>
+  </div>
+  <div class="media m-page">
+    <img src="assets/kia-editorial/kia-01.jpg" alt="">
+    <img src="assets/projects/kia-brand-guide.jpg" alt="">
+    <img src="assets/kia-editorial/kia-02.jpg" alt="" style="object-position:50% 20%">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>10</span></div>
+</section>
+
+<!-- 11 · The Globalist -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">11 · Editorial · Branding</span>
+    <h2 class="display">The Globalist</h2>
+    <span class="mono kind">Editorial · Brand kit</span>
+    <p class="desc">A six-page editorial introduction and a brand kit for a humanitarian statesman. Ex-soldier, UN spokesperson, foundation builder.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/the-globalist">kalenhayman.com/the-globalist →</a>
+  </div>
+  <div class="media m-page">
+    <img src="assets/globalist-editorial/globalist-01.jpg" alt="">
+    <img src="assets/globalist-brand-kit/gbk-01.jpg" alt="">
+    <img src="assets/projects/globalist.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>11</span></div>
+</section>
+
+<!-- 12 · Danny × Air Jordan + AVA brand guide -->
+<section class="slide">
+  <div class="txt">
+    <span class="mono num tag">12 · Spec · Branding</span>
+    <h2 class="display">Danny × Air Jordan</h2>
+    <span class="mono kind">Spec ad · AVA brand guide</span>
+    <p class="desc">Campaign and e-comm workhorse: DANNY holds a seasonal look across lookbook, product and paid. Alongside, the AVA brand guide: owned IP, built once, deployed everywhere.</p>
+    <a class="mono link" href="https://www.kalenhayman.com/brand-guide">kalenhayman.com/brand-guide →</a>
+  </div>
+  <div class="media m-one" style="grid-template-rows:1.3fr 1fr">
+    <img src="assets/projects/danny-air-jordan.jpg" alt="" style="object-position:50% 25%">
+    <img src="assets/projects/ava-brand-guide.jpg" alt="">
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>12</span></div>
+</section>
+
+<!-- 13 · Casting / Originals -->
+<section class="slide dark">
+  <div class="head">
+    <div>
+      <span class="mono tag" style="color:#8d8d8a">13 · Casting</span>
+      <h2 class="display" style="margin-top:26px">The Originals</h2>
+    </div>
+    <p class="r">Five original faces, built once and cast across campaigns, editorials and film. <a href="https://www.kalenhayman.com/the-virtual-affair" style="border-bottom:2px solid var(--neon)">kalenhayman.com/the-virtual-affair</a></p>
+  </div>
+  <div class="wide faces">
+    <figure><img src="assets/projects/face-kia.jpg" alt=""><figcaption style="color:#000">KIA · Fitness</figcaption></figure>
+    <figure><img src="assets/projects/face-raven.jpg" alt=""><figcaption style="color:#000">Raven · Music</figcaption></figure>
+    <figure><img src="assets/projects/face-globalist.jpg" alt=""><figcaption style="color:#000">Globalist · Editorial</figcaption></figure>
+    <figure><img src="assets/projects/face-danny.jpg" alt=""><figcaption style="color:#000">Danny · Men’s fashion</figcaption></figure>
+    <figure><img src="assets/projects/face-laura.jpg" alt=""><figcaption style="color:#000">Laura · Luxury</figcaption></figure>
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>13</span></div>
+</section>
+
+<!-- 14 · Sites -->
+<section class="slide">
+  <div class="head">
+    <div>
+      <span class="mono tag" style="color:var(--sand)">14 · Websites</span>
+      <h2 class="display" style="margin-top:26px">Oshi Nori · Craffles</h2>
+    </div>
+    <p class="r">Concept websites for two Vancouver restaurants. Desktop and mobile, designed by Kalen Hayman.</p>
+  </div>
+  <div class="wide sites">
+    <figure class="d"><img src="assets/web/oshi-nori/d-00.jpg" alt=""><figcaption>Oshi Nori · Desktop</figcaption></figure>
+    <figure class="m"><img src="assets/web/oshi-nori/m-00.jpg" alt=""></figure>
+    <figure class="d"><img src="assets/web/craffles/d-00.jpg" alt=""><figcaption>Craffles · Desktop</figcaption></figure>
+    <figure class="m"><img src="assets/web/craffles/m-00.jpg" alt=""></figure>
+  </div>
+  <div class="foot mono"><span>Kalen Hayman</span><span>14</span></div>
+</section>
+
+<!-- 15 · Close -->
+<section class="slide close dark">
+  <div class="in">
+    <span class="mono tag">Let’s make something</span>
+    <h2 class="display">Work with me<span>.</span></h2>
+    <div class="row">
+      <a href="mailto:info@kalenhayman.com">info@kalenhayman.com</a>
+      <a href="https://www.kalenhayman.com/">kalenhayman.com</a>
+      <a href="https://www.kalenhayman.com/start-intake">Start the intake →</a>
+    </div>
+  </div>
+  <div class="foot mono"><span>Kalen Hayman · Vancouver · Worldwide</span><span>15</span></div>
+</section>
+
+<script>
+  /* On screen, scale the 1920×1080 slides to fit the window; print/PDF uses true size. */
+  (function () {
+    if (window.matchMedia('print').matches || /[?&]print\b/.test(location.search)) return;
+    function fit() {
+      var z = Math.min(1, (window.innerWidth - 32) / 1920);
+      document.querySelectorAll('.slide').forEach(function (s) { s.style.zoom = z; });
+    }
+    fit(); window.addEventListener('resize', fit);
+    window.addEventListener('beforeprint', function () { document.querySelectorAll('.slide').forEach(function (s) { s.style.zoom = ''; }); });
+  })();
+</script>
+</body>
+</html>
